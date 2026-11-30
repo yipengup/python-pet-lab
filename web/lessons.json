@@ -1,0 +1,82 @@
+[
+  {
+    "id": "hello",
+    "title": "01 · 蛋里的声音",
+    "concept": "输出与字符串",
+    "story": "海风送来一颗神秘的蛋。里面传来轻轻的敲击声，试着向它说一句话。",
+    "goal": "使用 print 输出任意一句非空的欢迎语。",
+    "knowledge": "print() 会把括号里的内容显示出来。文字要放在英文引号里，括号和引号都需要成对出现。",
+    "starter": "# 点击下方「运行代码」，看看蛋的反应\nprint(\"你好，小家伙\")\n",
+    "hints": [
+      "先运行示例，观察下方输出，再把引号里的话换成你自己的。",
+      "print(\"欢迎来到我的小岛\")"
+    ],
+    "solution": "print(\"欢迎来到我的小岛\")\n",
+    "celebration": "咔嚓！它听见你了，蛋壳裂开了一道缝。",
+    "challenge": "试着连续输出两句话。然后删除一个引号，观察错误，再修好它。"
+  },
+  {
+    "id": "name",
+    "title": "02 · 一个特别的名字",
+    "concept": "变量",
+    "story": "一只圆滚滚的小家伙探出头来。给它一个名字，让它知道你在叫谁。",
+    "goal": "把喜欢的名字赋值给 name，再用 print(name) 输出它。",
+    "knowledge": "变量像贴了标签的小盒子。name = \"布丁\" 把文字保存起来；print(name) 读取盒子里的内容。# 后面是给人看的注释。",
+    "starter": "# 先给 name 保存一个名字\nname = \"\"\nprint(name)\n",
+    "hints": [
+      "把空引号改成你喜欢的名字。变量名本身不用加引号。",
+      "name = \"布丁\"\nprint(name)"
+    ],
+    "solution": "name = \"布丁\"\nprint(name)\n",
+    "celebration": "它蹦了一下：太好了，我有名字了！",
+    "challenge": "增加一个 mood 变量保存心情，并把名字和心情分别输出。"
+  },
+  {
+    "id": "food",
+    "title": "03 · 莓果早餐",
+    "concept": "数字与运算",
+    "story": "小家伙的肚子咕噜咕噜叫。树上有 3 颗莓果，你又找到了 2 颗。",
+    "goal": "用 3 + 2 计算莓果总数，存入 berries，然后输出 berries。",
+    "knowledge": "数字不用引号。+ 可以做加法。3 + 2 得到数字 5，而 \"3\" + \"2\" 会拼成文字 \"32\"。",
+    "starter": "berries = 0  # 把这里改成加法计算\nprint(berries)\n",
+    "hints": [
+      "把等号右边改为两个数字相加。",
+      "berries = 3 + 2\nprint(berries)"
+    ],
+    "solution": "berries = 3 + 2\nprint(berries)\n",
+    "celebration": "五颗莓果！小家伙吃得心满意足。",
+    "challenge": "喂掉 1 颗之后还剩多少？用新变量 remaining 保存并输出结果。"
+  },
+  {
+    "id": "mood",
+    "title": "04 · 今天的心情",
+    "concept": "自主编写",
+    "story": "你们迎来了第一个早晨。这次没有现成代码，由你记录它的心情。",
+    "goal": "创建 mood 变量，保存任意非空的心情文字，并输出 mood。",
+    "knowledge": "试着回忆：保存文字时需要什么符号？输出变量时，要写变量名还是给变量名加引号？不同的心情都可以通过。",
+    "starter": "# 自己写出保存心情和输出心情的两行代码\n",
+    "hints": [
+      "先写 mood = \"你的心情\"，再用 print 读取 mood。",
+      "mood = \"期待冒险\"\nprint(mood)"
+    ],
+    "solution": "mood = \"期待冒险\"\nprint(mood)\n",
+    "celebration": "它把今天的心情记在日记里，眼睛亮晶晶的。",
+    "challenge": "分别试试 print(mood) 和 print(\"mood\")，解释它们输出为什么不同。"
+  },
+  {
+    "id": "graduate",
+    "title": "05 · 第一张身份卡",
+    "concept": "独立挑战",
+    "story": "出发前，替你的伙伴制作一张身份卡。把之前学过的内容组合起来。",
+    "goal": "创建 name（非空文字）、mood（非空文字）、berries（大于 0 的整数），分别输出三个变量。",
+    "knowledge": "这一关只给目标。你可以翻看前几关，但先试着自己写。完成后，用自己的话解释每一行。",
+    "starter": "# 名字、心情、莓果数量\n# 分别保存，再分别输出\n",
+    "hints": [
+      "先用三次赋值保存资料，再用三次 print 输出。",
+      "name = \"布丁\"\nmood = \"开心\"\nberries = 3 + 2\nprint(name)\nprint(mood)\nprint(berries)"
+    ],
+    "solution": "name = \"布丁\"\nmood = \"开心\"\nberries = 3 + 2\nprint(name)\nprint(mood)\nprint(berries)\n",
+    "celebration": "第一章完成！你亲手写出了伙伴的第一张身份卡。",
+    "challenge": "清空代码，换一只全新宠物，独立完成第二张身份卡。"
+  }
+]

@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>萌芽岛 · Python 闯关实验室</title><link rel="stylesheet" href="style.css"><script type="module" src="app.js"></script></head>
+<body>
+<header><a class="brand" href="./">✳ 萌芽岛 <span>PYTHON PET LAB</span></a><span class="chapter">第一章 / 神秘的蛋</span><button id="export">导出存档</button><button id="import">导入存档</button><input id="savefile" type="file" accept=".json,application/json" hidden></header>
+<main>
+<section class="intro"><div><span class="eyebrow">一场从第一行代码开始的冒险</span><h1>写一点代码，<br>让小世界长大。</h1><p>不需要编程经验。你的每一次尝试，都会被小家伙看见。</p></div><div class="progress-card"><span>你的探索进度</span><strong id="progress">0 / 5</strong><progress id="bar" max="5" value="0"></progress><small>随时离开也没关系，我们等你回来。</small></div></section>
+<div class="workspace">
+<aside class="panel island"><div class="panel-top"><span>我的小岛</span><span class="live">● 安静的早晨</span></div><div class="scene"><div class="sun"></div><span class="cloud">☁</span><div class="pet" id="pet">🥚</div><div class="ground"></div><span class="plant">🌱</span></div><div class="pet-info"><h2 id="pet-name">尚未孵化的伙伴</h2><p id="pet-speech" aria-live="polite">它在等你的第一声问候。</p></div><nav id="lessons" aria-label="关卡地图"></nav><p class="note">进度保存在当前浏览器。清理浏览器数据前，记得导出存档。</p></aside>
+<section class="panel coding"><div class="panel-top"><span>代码工作台</span><span class="file">adventure.py</span></div><div class="editor-help">在下面输入代码，然后点击运行。Tab 输入四个空格。</div><label class="sr-only" for="code">Python 代码</label><textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="actions"><button id="run" class="primary">▶ 运行代码</button><button id="stop" disabled>停止</button><button id="reset">恢复本关代码</button><span id="runtime" role="status">运行时将在首次执行时加载</span></div><div class="console-head">运行结果 <span>真实 Python · 浏览器内执行</span></div><pre id="output" tabindex="0" aria-live="polite">欢迎来到萌芽岛。先试着运行第一段代码吧。</pre><div id="feedback" role="status"></div><button id="next" class="primary" hidden>前往下一关 →</button></section>
+<aside class="panel guide"><span class="eyebrow">冒险手册</span><h2 id="title"></h2><span class="tag" id="concept"></span><p id="story"></p><h3>本关任务</h3><p id="goal"></p><h3>知识小卡片</h3><p id="knowledge"></p><button id="hint">给我一点提示</button><pre id="hint-text" hidden></pre><details><summary>查看参考答案</summary><p>看完后试着合上答案，换个名字或数字自己写一次。</p><pre id="solution"></pre></details><h3>✦ 自由实验</h3><p id="challenge"></p></aside>
+</div><footer>从一个问候，到属于你的宠物世界。后续章节仍在建设中 · 无需账号 · 没有断签惩罚</footer>
+</main></body></html>

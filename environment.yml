@@ -1,0 +1,5 @@
+name: python-pet-lab
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11

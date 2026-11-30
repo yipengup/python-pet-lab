@@ -1,0 +1,81 @@
+import importlib.util
+import io
+import json
+from contextlib import redirect_stdout
+from functools import partial
+from http.server import ThreadingHTTPServer
+from pathlib import Path
+from threading import Thread
+import unittest
+from urllib.error import HTTPError
+from urllib.request import urlopen
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def load(name, path):
+    spec = importlib.util.spec_from_file_location(name, path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+checker = load("checker", ROOT / "web/checker.py")
+app = load("app", ROOT / "app.py")
+lessons = json.loads((ROOT / "web/lessons.json").read_text(encoding="utf-8"))
+
+
+class CurriculumTests(unittest.TestCase):
+    def test_reference_solutions(self):
+        for lesson in lessons:
+            with self.subTest(lesson=lesson["id"]):
+                state, output = {}, io.StringIO()
+                with redirect_stdout(output):
+                    exec(lesson["solution"], state)
+                self.assertTrue(checker.check(lesson["id"], lesson["solution"], state, output.getvalue()))
+
+    def test_empty_and_incomplete_work_rejected(self):
+        for lesson in lessons:
+            self.assertFalse(checker.check(lesson["id"], "", {}, ""))
+        self.assertFalse(checker.check("name", 'print("name")', {"name": "布丁"}, "name"))
+        self.assertFalse(checker.check("food", 'berries = 5; print(berries)', {"berries": 5}, "5"))
+
+    def test_alternative_solution(self):
+        self.assertTrue(checker.check("name", "name='小龙'; print(name)", {"name": "小龙"}, "小龙"))
+
+    def test_unique_ids_and_required_fields(self):
+        self.assertEqual(len(lessons), len({x["id"] for x in lessons}))
+        for lesson in lessons:
+            for field in ("story", "goal", "knowledge", "starter", "hints", "solution", "challenge"):
+                self.assertTrue(lesson[field])
+
+
+class ServerTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.server = ThreadingHTTPServer(("127.0.0.1", 0), partial(app.Handler, directory=str(app.WEB_ROOT)))
+        cls.thread = Thread(target=cls.server.serve_forever, daemon=True)
+        cls.thread.start()
+        cls.base = f"http://127.0.0.1:{cls.server.server_port}"
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.server.shutdown()
+        cls.server.server_close()
+        cls.thread.join()
+
+    def test_assets(self):
+        for path in ("/", "/lessons.json", "/app.js", "/worker.js", "/checker.py", "/style.css"):
+            with urlopen(self.base + path) as response:
+                self.assertEqual(response.status, 200)
+                self.assertTrue(response.read())
+
+    def test_project_files_not_served(self):
+        for path in ("/environment.yml", "/README.md", "/../environment.yml"):
+            with self.assertRaises(HTTPError) as error:
+                urlopen(self.base + path)
+            self.assertEqual(error.exception.code, 404)
+
+
+if __name__ == "__main__":
+    unittest.main()

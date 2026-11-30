@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.env
+.venv/
+.idea/
+.DS_Store
+
+# Local environments, credentials, and personal learning saves
+.env.*
+!.env.example
+.conda/
+envs/
+pet-lab-save*.json
+saves/
+*.log
