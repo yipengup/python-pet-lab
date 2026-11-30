@@ -22,16 +22,17 @@ buffer = LimitedOutput()
 scope = {"__name__": "__main__"}
 error = ""
 passed = False
+checks = {}
+exec(checker_text, checks)
 try:
     with redirect_stdout(buffer), redirect_stderr(buffer):
         exec(compile(source_text, "adventure.py", "exec"), scope)
-    checks = {}
-    exec(checker_text, checks)
     passed = checks["check"](lesson_id, source_text, scope, buffer.getvalue())
 except BaseException:
     error = traceback.format_exc(limit=3)
 json.dumps({"output": buffer.getvalue(), "error": error, "passed": passed,
-            "name": str(scope.get("name", ""))[:40]})
+            "name": checks["scene_state"](scope).get("name", ""),
+            "pet": checks["scene_state"](scope) if not error else {}})
 `);
     self.postMessage({type:"result", ...JSON.parse(raw)});
   } catch (error) { self.postMessage({type:"failure", error:String(error)}); }

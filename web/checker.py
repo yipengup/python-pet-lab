@@ -30,3 +30,15 @@ def check(lesson, source, state, output):
     else:
         raise ValueError("Unknown lesson")
     return bool(ok)
+
+
+def scene_state(state):
+    """Extract bounded plain data for the scene; never stringify arbitrary objects."""
+    result = {}
+    for key, limit in (("name", 40), ("mood", 60)):
+        if type(state.get(key)) is str and state[key].strip():
+            result[key] = state[key][:limit]
+    berries = state.get("berries")
+    if type(berries) is int and 0 <= berries <= 999999:
+        result["berries"] = berries
+    return result

@@ -1,13 +1,17 @@
+import {PetStage, readCompanion} from "./stage.mjs";
 const $ = id => document.getElementById(id);
 const KEY = "python-pet-lab.save.v1";
 let lessons, save = {version:1, current:0, completed:[], drafts:{}, name:""};
 let worker = null, timer, hintIndex = 0;
+const stage = new PetStage($("scene-host"));
+let scenePet = {};
 function validate(value) {
   if (!value || value.version !== 1 || !Number.isInteger(value.current) || value.current < 0 || value.current >= lessons.length ||
       !Array.isArray(value.completed) || !value.completed.every(id => lessons.some(l => l.id === id)) ||
       !value.drafts || typeof value.drafts !== "object" || Array.isArray(value.drafts) ||
       !Object.entries(value.drafts).every(([id,code]) => lessons.some(l => l.id === id) && typeof code === "string" && code.length <= 50000) ||
-      typeof value.name !== "string" || value.name.length > 40) throw new Error("存档格式不正确或版本不兼容");
+      typeof value.name !== "string" || Array.from(value.name).length > 40) throw new Error("存档格式不正确或版本不兼容");
+  value.companion = readCompanion(value.companion);
   value.completed = [...new Set(value.completed)];
   return value;
 }
@@ -18,11 +22,14 @@ function persist() {
 function refresh() {
   $("progress").textContent = `${save.completed.length} / ${lessons.length}`;
   $("bar").value = save.completed.length;
-  $("pet").textContent = save.completed.length ? "🐣" : "🥚";
-  $("pet-name").textContent = save.name || (save.completed.length ? "刚认识的小伙伴" : "尚未孵化的伙伴");
+  stage.sync(save.completed, {name:save.name, ...scenePet});
+  $("pet-name").textContent = scenePet.name || save.name || (save.completed.length ? "刚认识的小伙伴" : "尚未孵化的伙伴");
   $("lessons").replaceChildren(...lessons.map((lesson,index) => {
     const button = document.createElement("button");
-    button.textContent = `${save.completed.includes(lesson.id) ? "✓" : "○"} ${lesson.title}`;
+    const number = document.createElement("span"); number.className = "step-number";
+    number.textContent = save.completed.includes(lesson.id) ? "✓" : String(index + 1).padStart(2,"0");
+    const title = document.createElement("span"); title.textContent = lesson.title.replace(/^\d+ · /, "");
+    button.append(number, title);
     button.className = `${index === save.current ? "active" : ""} ${save.completed.includes(lesson.id) ? "done" : ""}`;
     if(index === save.current) button.setAttribute("aria-current", "step");
     button.onclick = () => select(index);
@@ -39,11 +46,13 @@ function select(index) {
   $("output").textContent = "点击运行，看看你的代码会发生什么。";
   $("feedback").textContent = ""; $("feedback").className = ""; $("next").hidden = true;
   $("pet-speech").textContent = save.completed.length ? "欢迎回来！我们继续今天的冒险吧。" : "它在等你的第一声问候。";
+  stage.idle(save.completed.length ? "你回来啦！今天会有什么新发现？" : "里面好像有什么在动……");
   refresh(); persist();
 }
 function stop(message = true) {
   clearTimeout(timer);
-  if (worker) {worker.terminate(); worker = null; if(message) $("feedback").textContent = "已停止。检查循环或减少任务量后，可以重新运行。";}
+  stage.idle();
+  if (worker) {worker.terminate(); worker = null; if(message) {$("feedback").textContent = "已停止。检查循环或减少任务量后，可以重新运行。"; $("output").textContent = "（运行已停止）"; stage.idle("先歇一下，准备好后我们再试一次。 ");}}
   $("run").disabled = false; $("stop").disabled = true;
   $("runtime").textContent = "Python 在浏览器运行，你可以随时停止。";
 }
@@ -56,6 +65,7 @@ $("run").onclick = () => {
   $("feedback").textContent = ""; $("feedback").className = "";
   $("output").textContent = "正在准备 Python…首次需要下载运行时，请保持联网。";
   $("runtime").textContent = "加载运行时中，可点击停止取消。";
+  stage.thinking();
   worker = new Worker("worker.js");
   timeout(120000,"运行时加载超时，请检查网络能否访问 cdn.jsdelivr.net，然后重试。");
   worker.onerror = () => {stop(false); $("output").textContent = "无法加载 Python。请检查网络是否能访问 cdn.jsdelivr.net，稍后重新运行。";};
@@ -64,19 +74,22 @@ $("run").onclick = () => {
     stop(false);
     if(data.type === "failure") {$("output").textContent = data.error; $("feedback").textContent = "运行环境加载失败，请检查网络后重试。"; return;}
     $("output").textContent = data.output || "（程序没有输出）";
+    if(!data.error) {scenePet = {...scenePet, ...readCompanion(data.pet || {})}; save.companion = scenePet; persist(); refresh();}
     if(data.error) {
+      stage.effect("think", "没关系，我们一起看看哪里需要调整。", 1800);
       $("output").textContent += "\n" + data.error;
       $("feedback").textContent = /SyntaxError/.test(data.error) ? "语法提示：检查英文引号、括号是否配对，以及冒号和缩进。" : /NameError/.test(data.error) ? "变量提示：先给变量赋值，再使用它，并检查名字是否拼写一致。" : "看报错末尾和 adventure.py 的行号，修改后再试。出错也是探索的一部分。";
     } else if(data.passed) {
-      if(!save.completed.includes(lesson.id)) save.completed.push(lesson.id);
+      const first = !save.completed.includes(lesson.id);
+      if(first) save.completed.push(lesson.id);
       if(data.name) save.name = data.name;
       persist(); refresh();
       $("pet-speech").textContent = lesson.celebration;
-      $("pet").classList.remove("bounce"); void $("pet").offsetWidth; $("pet").classList.add("bounce");
+      stage.result(lesson.id, first, true, lesson.celebration);
       $("feedback").className = "success";
       $("feedback").textContent = lesson.celebration + " 现在试试右侧的自由实验吧。";
       $("next").hidden = save.current === lessons.length - 1;
-    } else $("feedback").textContent = "代码运行成功！还差一点：" + lesson.goal;
+    } else {stage.result(lesson.id, false, false, ""); $("feedback").textContent = "代码运行成功！还差一点：" + lesson.goal;}
   };
   worker.postMessage({code:$("code").value,id:lesson.id});
 };
@@ -90,11 +103,12 @@ $("export").onclick = () => {const url = URL.createObjectURL(new Blob([JSON.stri
 $("import").onclick = () => $("savefile").click();
 $("savefile").onchange = async event => {
   const file = event.target.files[0]; if(!file) return;
-  try {if(file.size > 400000) throw new Error("存档文件太大"); const incoming = validate(JSON.parse(await file.text())); if(confirm("导入将替换当前进度和代码，是否继续？")) {save = incoming; select(save.current);}}
+  try {if(file.size > 400000) throw new Error("存档文件太大"); const incoming = validate(JSON.parse(await file.text())); if(confirm("导入将替换当前进度和代码，是否继续？")) {save = incoming; scenePet = save.companion || {}; select(save.current);}}
   catch(error) {alert("导入失败：" + error.message);} finally {event.target.value = "";}
 };
 try {
   const response = await fetch("lessons.json"); if(!response.ok) throw new Error("关卡加载失败"); lessons = await response.json();
   try {const saved = localStorage.getItem(KEY); if(saved) save = validate(JSON.parse(saved));} catch {$("pet-speech").textContent = "旧存档无法读取，已开始新旅程。";}
+  scenePet = save.companion || {};
   select(save.current);
 } catch(error) {$("output").textContent = "启动失败：" + error.message + "。请通过 python app.py 启动，不要直接打开 HTML 文件。"; $("run").disabled = true;}

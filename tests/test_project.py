@@ -43,6 +43,18 @@ class CurriculumTests(unittest.TestCase):
     def test_alternative_solution(self):
         self.assertTrue(checker.check("name", "name='小龙'; print(name)", {"name": "小龙"}, "小龙"))
 
+    def test_scene_state_accepts_only_bounded_plain_data(self):
+        self.assertEqual(checker.scene_state({"name": "团子", "mood": "开心", "berries": 7}),
+                         {"name": "团子", "mood": "开心", "berries": 7})
+        for invalid in (True, -1, 1.5, "5", 10**30):
+            self.assertNotIn("berries", checker.scene_state({"berries": invalid}))
+        self.assertEqual(checker.scene_state({"berries": 0}), {"berries": 0})
+        class Untrusted:
+            def __str__(self):
+                raise AssertionError("Must not stringify learner objects")
+        self.assertEqual(checker.scene_state({"name": Untrusted()}), {})
+        self.assertEqual(len(checker.scene_state({"mood": "好" * 100})["mood"]), 60)
+
     def test_unique_ids_and_required_fields(self):
         self.assertEqual(len(lessons), len({x["id"] for x in lessons}))
         for lesson in lessons:
@@ -65,7 +77,7 @@ class ServerTests(unittest.TestCase):
         cls.thread.join()
 
     def test_assets(self):
-        for path in ("/", "/lessons.json", "/app.js", "/worker.js", "/checker.py", "/style.css"):
+        for path in ("/", "/lessons.json", "/app.js", "/worker.js", "/checker.py", "/style.css", "/stage.mjs", "/world.svg", "/world-wide.svg"):
             with urlopen(self.base + path) as response:
                 self.assertEqual(response.status, 200)
                 self.assertTrue(response.read())

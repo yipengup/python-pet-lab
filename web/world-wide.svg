@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 320" fill="none">
+<defs>
+<linearGradient id="sky" x2="0" y2="320" gradientUnits="userSpaceOnUse"><stop stop-color="#bbd9d2"/><stop offset="1" stop-color="#efe8bc"/></linearGradient>
+<linearGradient id="grass" x2="0" y2="320" gradientUnits="userSpaceOnUse"><stop stop-color="#b2c58a"/><stop offset="1" stop-color="#75976b"/></linearGradient>
+<radialGradient id="light"><stop stop-color="#fff0b7" stop-opacity=".8"/><stop offset="1" stop-color="#fff0b7" stop-opacity="0"/></radialGradient>
+<g id="pine"><path d="M-5 130V10h10v120" fill="#72866b"/><path d="M0 0-35 80h17l-33 38H51L18 80h17z" fill="#759783"/></g>
+<g id="tree"><path d="M-9 220 0 35l10 185" fill="#6e7555"/><circle cx="-28" cy="55" r="45" fill="#638b6c"/><circle cx="29" cy="65" r="51" fill="#587e62"/><circle cx="4" cy="13" r="49" fill="#729671"/><circle cx="-29" cy="22" r="27" fill="#85a17a"/></g>
+<pattern id="grain" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".5" fill="#fff" opacity=".12"/></pattern>
+</defs>
+<path fill="url(#sky)" d="M0 0h1600v320H0z"/>
+<circle cx="1110" cy="64" r="130" fill="url(#light)"/><circle cx="1110" cy="64" r="25" fill="#fff0b5"/>
+<path d="M0 172Q130 70 259 156T519 142T760 136T1000 147T1240 122T1600 132v188H0" fill="#a1bba5"/>
+<path d="M0 194q149-57 311-16t302-5 300 19 300-20 387 0v148H0" fill="#8dab8b"/>
+<g opacity=".75"><use href="#pine" x="93" y="73"/><use href="#pine" x="161" y="97"/><use href="#pine" x="561" y="65"/><use href="#pine" x="634" y="80"/><use href="#pine" x="1238" y="65"/><use href="#pine" x="1307" y="80"/><use href="#pine" x="1452" y="58"/></g>
+<path d="M0 230q180-63 389-14t399 0 400 9 412-12v107H0" fill="url(#grass)"/>
+<path d="M406 209q79 43 136 54t104 57H465q27-29-41-56t-51-55" fill="#d4c89a"/>
+<path d="M1043 235q118-32 253 6t304 8v71h-535q-91-24-22-85" fill="#83b7ac"/>
+<path d="m1130 267 58-2m100 24 68-2m73-20 45 2m-394 33 43-2" stroke="#bed9c6" stroke-width="3" stroke-linecap="round"/>
+<ellipse cx="786" cy="268" rx="126" ry="26" fill="#e4d8ac"/>
+<!-- cottage, deliberately placed off the learning companion's clearing -->
+<g transform="translate(320 80)"><path d="M0 78h137v91H0z" fill="#efddb2"/><path d="M-15 82Q57-50 152 82Z" fill="#ac6b51"/><path d="m0 74 60-73 75 73M17 62h100M31 45h71M46 28h40" stroke="#d69b73" stroke-width="3"/><path d="M103 21v-42h19v63" fill="#8f6b55"/><path d="M25 169v-47q22-33 43 0v47" fill="#85664c"/><circle cx="60" cy="145" r="3" fill="#efcb79"/><rect x="92" y="105" width="25" height="28" rx="8" fill="#f9cd76" stroke="#bd9b6d" stroke-width="3"/><path d="M104 106v26m-11-12h24" stroke="#bd9b6d" stroke-width="2"/><path d="M-8 169h154" stroke="#69835b" stroke-width="6" stroke-linecap="round"/></g>
+<g><use href="#tree" x="35" y="14"/><use href="#tree" x="165" y="-28"/><use href="#tree" x="1510" y="-17"/><use href="#tree" x="1600" y="40"/></g>
+<g fill="#e9d796"><circle cx="223" cy="258" r="3"/><circle cx="252" cy="245" r="3"/><circle cx="520" cy="294" r="4"/><circle cx="660" cy="275" r="3"/><circle cx="952" cy="263" r="3"/><circle cx="1001" cy="290" r="4"/><circle cx="1410" cy="293" r="3"/></g>
+<g stroke="#57794f" stroke-width="3" stroke-linecap="round"><path d="m253 273-7-14m7 14 5-17m730 11-7-18m7 18 7-22m420 44-5-18m5 18 8-17"/></g>
+<g transform="translate(594 275)"><path d="M0 3v12m18-8v12" stroke="#f4e5bb" stroke-width="7"/><path d="M-12 4q12-25 24 0z" fill="#bf795f"/><path d="M8 8q10-18 20 0z" fill="#d29a70"/><circle cx="-2" cy="-1" r="2" fill="#f5dfb9"/></g>
+<path d="M0 312q70-35 140 8H0m1325 0q110-45 275-18v18" fill="#557b5b"/>
+<path fill="url(#grain)" d="M0 0h1600v320H0z"/>
+</svg>
