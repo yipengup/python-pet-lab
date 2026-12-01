@@ -13,7 +13,8 @@
     ],
     "solution": "print(\"欢迎来到我的小岛\")\n",
     "celebration": "咔嚓！它听见你了，蛋壳裂开了一道缝。",
-    "challenge": "试着连续输出两句话。然后删除一个引号，观察错误，再修好它。"
+    "challenge": "试着连续输出两句话。然后删除一个引号，观察错误，再修好它。",
+    "chapter": 1
   },
   {
     "id": "name",
@@ -29,7 +30,8 @@
     ],
     "solution": "name = \"布丁\"\nprint(name)\n",
     "celebration": "它蹦了一下：太好了，我有名字了！",
-    "challenge": "增加一个 mood 变量保存心情，并把名字和心情分别输出。"
+    "challenge": "增加一个 mood 变量保存心情，并把名字和心情分别输出。",
+    "chapter": 1
   },
   {
     "id": "food",
@@ -45,7 +47,8 @@
     ],
     "solution": "berries = 3 + 2\nprint(berries)\n",
     "celebration": "五颗莓果！小家伙吃得心满意足。",
-    "challenge": "喂掉 1 颗之后还剩多少？用新变量 remaining 保存并输出结果。"
+    "challenge": "喂掉 1 颗之后还剩多少？用新变量 remaining 保存并输出结果。",
+    "chapter": 1
   },
   {
     "id": "mood",
@@ -61,7 +64,8 @@
     ],
     "solution": "mood = \"期待冒险\"\nprint(mood)\n",
     "celebration": "它把今天的心情记在日记里，眼睛亮晶晶的。",
-    "challenge": "分别试试 print(mood) 和 print(\"mood\")，解释它们输出为什么不同。"
+    "challenge": "分别试试 print(mood) 和 print(\"mood\")，解释它们输出为什么不同。",
+    "chapter": 1
   },
   {
     "id": "graduate",
@@ -76,7 +80,135 @@
       "name = \"布丁\"\nmood = \"开心\"\nberries = 3 + 2\nprint(name)\nprint(mood)\nprint(berries)"
     ],
     "solution": "name = \"布丁\"\nmood = \"开心\"\nberries = 3 + 2\nprint(name)\nprint(mood)\nprint(berries)\n",
-    "celebration": "第一章完成！你亲手写出了伙伴的第一张身份卡。",
-    "challenge": "清空代码，换一只全新宠物，独立完成第二张身份卡。"
+    "celebration": "身份卡做好了！森林小伙伴戴上了你送的小围巾。",
+    "challenge": "清空代码，换一只全新宠物，独立完成第二张身份卡。",
+    "chapter": 1
+  },
+  {
+    "id": "owner",
+    "chapter": 2,
+    "title": "01 · 你叫什么名字",
+    "concept": "接收输入",
+    "story": "它已经有了名字，却还不知道该怎么称呼你。让你的程序听见回答。",
+    "goal": "用 input() 读取回答，存入 owner，再用 print(owner) 输出它。",
+    "knowledge": "input(\"你叫什么名字？\") 会显示问题并读取一行文字，返回值始终是字符串。在下方“准备回答”输入内容后运行；程序的每次 input() 依次读取一个回答。",
+    "starter": "# 先在下方准备回答，再补上接收输入的代码\nowner = \"\"\nprint(owner)\n",
+    "hints": [
+      "把 owner 右边的空字符串换成 input(\"你叫什么名字？\")。",
+      "owner = input(\"你叫什么名字？\")\nprint(owner)"
+    ],
+    "solution": "owner = input(\"你叫什么名字？\")\nprint(owner)\n",
+    "celebration": "它记住了你的声音：原来，这就是你的名字！",
+    "challenge": "换一个回答再运行，不修改代码，输出会跟着改变吗？",
+    "inputs": [
+      {
+        "label": "你的名字",
+        "value": "旅行者"
+      }
+    ]
+  },
+  {
+    "id": "greeting",
+    "chapter": 2,
+    "title": "02 · 专属问候",
+    "concept": "把文字组合起来",
+    "story": "小伙伴想为你准备一句专属问候，而不是只念出名字。",
+    "goal": "读取 owner，把包含 owner 和“你好”的问候保存到 greeting，再输出 greeting。",
+    "knowledge": "f\"你好，{owner}\" 是一种拼接文字的方式：开头的 f 让花括号里的变量替换成实际内容。也可以用 \"你好，\" + owner。",
+    "starter": "owner = input(\"你叫什么名字？\")\ngreeting = \"你好\"  # 让问候里也包含 owner\nprint(greeting)\n",
+    "hints": [
+      "把 greeting 的值改成 f\"你好，{owner}\"。",
+      "owner = input(\"你叫什么名字？\")\ngreeting = f\"你好，{owner}\"\nprint(greeting)"
+    ],
+    "solution": "owner = input(\"你叫什么名字？\")\ngreeting = f\"你好，{owner}\"\nprint(greeting)\n",
+    "celebration": "小伙伴挥了挥爪子，送来了属于你的专属问候。",
+    "challenge": "在问候后加一句欢迎语；用 + 和 f 字符串分别实现一次。",
+    "inputs": [
+      {
+        "label": "你的名字",
+        "value": "小林"
+      }
+    ]
+  },
+  {
+    "id": "count",
+    "chapter": 2,
+    "title": "03 · 两篮莓果",
+    "concept": "文字转换为整数",
+    "story": "你找到两篮莓果，数量写在纸条上。把纸条里的文字变成能计算的数字。",
+    "goal": "两次读取输入并用 int() 转为 left 和 right，计算 berries = left + right，再输出 berries。",
+    "knowledge": "input() 返回文字。int(\"3\") 才会得到整数 3；直接把 \"3\" 和 \"2\" 相加会得到 \"32\"。不能转换的内容，例如“三”，会产生 ValueError。",
+    "starter": "left = input(\"第一篮有几颗？\")\nright = input(\"第二篮有几颗？\")\nberries = left + right\nprint(berries)\n",
+    "hints": [
+      "把两个 input(...) 分别放进 int(...) 里。",
+      "left = int(input(\"第一篮有几颗？\"))\nright = int(input(\"第二篮有几颗？\"))\nberries = left + right\nprint(berries)"
+    ],
+    "solution": "left = int(input(\"第一篮有几颗？\"))\nright = int(input(\"第二篮有几颗？\"))\nberries = left + right\nprint(berries)\n",
+    "celebration": "两篮合成一篮！小伙伴认真数起了你的莓果。",
+    "challenge": "试试 4 和 7，再试试“三”。解释为什么文字相加和数字相加不一样。",
+    "inputs": [
+      {
+        "label": "第一篮莓果数量",
+        "value": "3"
+      },
+      {
+        "label": "第二篮莓果数量",
+        "value": "2"
+      }
+    ]
+  },
+  {
+    "id": "juice",
+    "chapter": 2,
+    "title": "04 · 果汁调配师",
+    "concept": "小数与 float",
+    "story": "野餐还差一杯果汁。量杯上写的是小数，需要另一种数字类型。",
+    "goal": "读取输入并用 float() 转为 juice，再计算 total = juice + 0.5，输出 total。",
+    "knowledge": "float(\"1.5\") 得到小数 1.5。int() 适合整数，float() 可以读取小数。Python 的小数计算有时会出现很长的尾数；这一关先用 1.5、2.5 等简单数值观察。",
+    "starter": "juice = input(\"你有多少升果汁？\")\n# 把 juice 转换成小数，再加 0.5 升\ntotal = 0\nprint(total)\n",
+    "hints": [
+      "使用 juice = float(input(...))，然后写 total = juice + 0.5。",
+      "juice = float(input(\"你有多少升果汁？\"))\ntotal = juice + 0.5\nprint(total)"
+    ],
+    "solution": "juice = float(input(\"你有多少升果汁？\"))\ntotal = juice + 0.5\nprint(total)\n",
+    "celebration": "量杯装好了！森林野餐又近了一步。",
+    "challenge": "分别输入 1.5 和 2.5；再试试 int(\"1.5\")，观察错误并解释原因。",
+    "inputs": [
+      {
+        "label": "现有果汁（升，例如 1.5）",
+        "value": "1.5"
+      }
+    ]
+  },
+  {
+    "id": "picnic",
+    "chapter": 2,
+    "title": "05 · 我们的第一次野餐",
+    "concept": "独立互动挑战",
+    "story": "这次由你设计对话：问出旅行者的名字和两篮莓果数量，再发出野餐邀请。",
+    "goal": "依次读取 owner、left、right；数量要转为整数。计算 berries，并创建包含 owner 和“野餐”的 invitation。输出 invitation 和 berries。",
+    "knowledge": "把第二章学到的输入、类型转换、加法和文字组合起来。先列出需要的三个回答，再写读取与处理步骤。不需要学习新的语法。",
+    "starter": "# 依次询问：名字、第一篮数量、第二篮数量\n# 计算总数，生成邀请，输出邀请和总数\n",
+    "hints": [
+      "前三行用 input 接收名字，再用 int(input(...)) 接收两篮数量。",
+      "owner = input(\"你叫什么名字？\")\nleft = int(input(\"第一篮有几颗？\"))\nright = int(input(\"第二篮有几颗？\"))\nberries = left + right\ninvitation = f\"{owner}，一起去野餐吧！\"\nprint(invitation)\nprint(berries)"
+    ],
+    "solution": "owner = input(\"你叫什么名字？\")\nleft = int(input(\"第一篮有几颗？\"))\nright = int(input(\"第二篮有几颗？\"))\nberries = left + right\ninvitation = f\"{owner}，一起去野餐吧！\"\nprint(invitation)\nprint(berries)\n",
+    "celebration": "野餐开始！小伙伴铺开毯子，为你留下身边的位置。",
+    "challenge": "请朋友换一组回答再运行，代码也应该正确。试着给邀请加入莓果数量。",
+    "inputs": [
+      {
+        "label": "你的名字",
+        "value": "旅行者"
+      },
+      {
+        "label": "第一篮莓果数量",
+        "value": "4"
+      },
+      {
+        "label": "第二篮莓果数量",
+        "value": "3"
+      }
+    ]
   }
 ]

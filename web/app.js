@@ -1,3 +1,4 @@
+import {CHAPTERS, chapterProgress, readAnswers} from "./course.mjs";
 import {PetStage, readCompanion} from "./stage.mjs";
 const $ = id => document.getElementById(id);
 const KEY = "python-pet-lab.save.v1";
@@ -11,6 +12,7 @@ function validate(value) {
       !value.drafts || typeof value.drafts !== "object" || Array.isArray(value.drafts) ||
       !Object.entries(value.drafts).every(([id,code]) => lessons.some(l => l.id === id) && typeof code === "string" && code.length <= 50000) ||
       typeof value.name !== "string" || Array.from(value.name).length > 40) throw new Error("存档格式不正确或版本不兼容");
+  value.answers = readAnswers(value.answers, lessons);
   value.companion = readCompanion(value.companion);
   value.completed = [...new Set(value.completed)];
   return value;
@@ -20,14 +22,26 @@ function persist() {
   catch { $("runtime").textContent = "浏览器无法保存进度，请使用导出存档。"; }
 }
 function refresh() {
-  $("progress").textContent = `${save.completed.length} / ${lessons.length}`;
-  $("bar").value = save.completed.length;
+  const active = lessons[save.current];
+  const chapter = CHAPTERS.find(item => item.id === active.chapter);
+  const label = `第${chapter.id === 1 ? "一" : "二"}章`;
+  const progress = chapterProgress(lessons, save.completed, chapter.id);
+  $("progress").textContent = `${progress.done} / ${progress.total}`;
+  $("bar").max = progress.total; $("bar").value = progress.done;
+  $("progress-caption").textContent = `当前章节 · 全部旅程已完成 ${save.completed.length} / ${lessons.length} 关`;
+  $("chapter-label").textContent = `${label} / ${chapter.title}`;
+  $("scene-chapter").textContent = `${label} · ${chapter.subtitle}`;
+  $("map-chapter").textContent = `CHAPTER ${String(chapter.id).padStart(2,"0")}`;
+  $("map-heading").textContent = `${label} · ${chapter.title}`;
+  $("chapter-select").value = String(chapter.id);
+  $("next").hidden = !save.completed.includes(active.id) || save.current >= lessons.length - 1;
+  $("next").textContent = lessons[save.current + 1]?.chapter !== active.chapter ? "开启第二章 →" : "前往下一关 →";
   stage.sync(save.completed, {name:save.name, ...scenePet});
   $("pet-name").textContent = scenePet.name || save.name || (save.completed.length ? "刚认识的小伙伴" : "尚未孵化的伙伴");
-  $("lessons").replaceChildren(...lessons.map((lesson,index) => {
+  $("lessons").replaceChildren(...lessons.map((lesson,index) => ({lesson,index})).filter(item => item.lesson.chapter === active.chapter).map(({lesson,index}, position) => {
     const button = document.createElement("button");
     const number = document.createElement("span"); number.className = "step-number";
-    number.textContent = save.completed.includes(lesson.id) ? "✓" : String(index + 1).padStart(2,"0");
+    number.textContent = save.completed.includes(lesson.id) ? "✓" : String(position + 1).padStart(2,"0");
     const title = document.createElement("span"); title.textContent = lesson.title.replace(/^\d+ · /, "");
     button.append(number, title);
     button.className = `${index === save.current ? "active" : ""} ${save.completed.includes(lesson.id) ? "done" : ""}`;
@@ -41,6 +55,18 @@ function select(index) {
   const lesson = lessons[index];
   for (const field of ["title","concept","story","goal","knowledge","challenge","solution"]) $(field).textContent = lesson[field];
   $("code").value = save.drafts[lesson.id] ?? lesson.starter;
+  $("input-panel").hidden = !lesson.inputs?.length;
+  $("input-fields").replaceChildren(...(lesson.inputs || []).map((spec, position) => {
+    const label = document.createElement("label"); label.textContent = `${position + 1}. ${spec.label}`;
+    const input = document.createElement("input"); input.type = "text"; input.maxLength = 200;
+    input.value = save.answers?.[lesson.id]?.[position] ?? spec.value;
+    input.oninput = () => {
+      save.answers ??= {};
+      save.answers[lesson.id] = [...$("input-fields").querySelectorAll("input")].map(field => field.value);
+      persist();
+    };
+    label.append(input); return label;
+  }));
   $("hint-text").hidden = true; $("hint").textContent = "给我一点提示";
   document.querySelector("details").open = false;
   $("output").textContent = "点击运行，看看你的代码会发生什么。";
@@ -78,7 +104,7 @@ $("run").onclick = () => {
     if(data.error) {
       stage.effect("think", "没关系，我们一起看看哪里需要调整。", 1800);
       $("output").textContent += "\n" + data.error;
-      $("feedback").textContent = /SyntaxError/.test(data.error) ? "语法提示：检查英文引号、括号是否配对，以及冒号和缩进。" : /NameError/.test(data.error) ? "变量提示：先给变量赋值，再使用它，并检查名字是否拼写一致。" : "看报错末尾和 adventure.py 的行号，修改后再试。出错也是探索的一部分。";
+      $("feedback").textContent = /SyntaxError/.test(data.error) ? "语法提示：检查英文引号、括号是否配对，以及冒号和缩进。" : /NameError/.test(data.error) ? "变量提示：先给变量赋值，再使用它，并检查名字是否拼写一致。" : /EOFError/.test(data.error) ? "输入提示：回答已经读完。检查 input() 次数是否与下方准备的回答数量一致。" : /ValueError/.test(data.error) ? "转换提示：int() 需要整数文字，float() 可以读取小数。检查准备的回答里是否有不能转换的内容。" : /TypeError/.test(data.error) ? "类型提示：input() 读到的是文字。计算前试着用 int() 或 float() 转换。" : "看报错末尾和 adventure.py 的行号，修改后再试。出错也是探索的一部分。";
     } else if(data.passed) {
       const first = !save.completed.includes(lesson.id);
       if(first) save.completed.push(lesson.id);
@@ -91,10 +117,15 @@ $("run").onclick = () => {
       $("next").hidden = save.current === lessons.length - 1;
     } else {stage.result(lesson.id, false, false, ""); $("feedback").textContent = "代码运行成功！还差一点：" + lesson.goal;}
   };
-  worker.postMessage({code:$("code").value,id:lesson.id});
+  worker.postMessage({code:$("code").value,id:lesson.id,answers:[...$("input-fields").querySelectorAll("input")].map(field => field.value)});
 };
 $("stop").onclick = () => stop();
 $("next").onclick = () => select(save.current + 1);
+$("chapter-select").onchange = event => {
+  const chapter = Number(event.target.value);
+  const first = lessons.findIndex(lesson => lesson.chapter === chapter && !save.completed.includes(lesson.id));
+  select(first >= 0 ? first : lessons.findIndex(lesson => lesson.chapter === chapter));
+};
 $("reset").onclick = () => {if(confirm("恢复本关的初始代码？你在本关写的代码会被替换。")) {stop(false); delete save.drafts[lessons[save.current].id]; select(save.current);}};
 $("hint").onclick = () => {const hints = lessons[save.current].hints; $("hint-text").hidden = false; $("hint-text").textContent = hints[Math.min(hintIndex++,hints.length-1)]; $("hint").textContent = hintIndex >= hints.length ? "再次查看提示" : "再给一点提示";};
 $("code").addEventListener("input", () => {save.drafts[lessons[save.current].id] = $("code").value; persist();});

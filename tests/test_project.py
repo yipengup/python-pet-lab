@@ -7,6 +7,7 @@ from http.server import ThreadingHTTPServer
 from pathlib import Path
 from threading import Thread
 import unittest
+from unittest.mock import patch
 from urllib.error import HTTPError
 from urllib.request import urlopen
 
@@ -30,9 +31,10 @@ class CurriculumTests(unittest.TestCase):
         for lesson in lessons:
             with self.subTest(lesson=lesson["id"]):
                 state, output = {}, io.StringIO()
-                with redirect_stdout(output):
+                answers = [item["value"] for item in lesson.get("inputs", [])]
+                with redirect_stdout(output), patch("sys.stdin", io.StringIO("\n".join(answers) + "\n")):
                     exec(lesson["solution"], state)
-                self.assertTrue(checker.check(lesson["id"], lesson["solution"], state, output.getvalue()))
+                self.assertTrue(checker.check(lesson["id"], lesson["solution"], state, output.getvalue(), answers))
 
     def test_empty_and_incomplete_work_rejected(self):
         for lesson in lessons:
@@ -54,6 +56,25 @@ class CurriculumTests(unittest.TestCase):
                 raise AssertionError("Must not stringify learner objects")
         self.assertEqual(checker.scene_state({"name": Untrusted()}), {})
         self.assertEqual(len(checker.scene_state({"mood": "好" * 100})["mood"]), 60)
+
+    def test_chapter_two_handles_changed_answers(self):
+        cases = {"owner": ["阿明"], "greeting": ["另一个人"], "count": ["4", "7"],
+                 "juice": ["2.5"], "picnic": ["小叶", "2", "9"]}
+        for lesson in lessons:
+            if lesson["id"] not in cases:
+                continue
+            answers = cases[lesson["id"]]
+            state, output = {}, io.StringIO()
+            with redirect_stdout(output), patch("sys.stdin", io.StringIO("\n".join(answers) + "\n")):
+                exec(lesson["solution"], state)
+            self.assertTrue(checker.check(lesson["id"], lesson["solution"], state, output.getvalue(), answers))
+
+    def test_chapter_two_rejects_hardcoded_and_string_counts(self):
+        self.assertFalse(checker.check("owner", 'owner="旅行者"; print(owner)',
+                                       {"owner": "旅行者"}, "旅行者", ["旅行者"]))
+        source = 'left=input(); right=input(); berries=left+right; print(berries)'
+        self.assertFalse(checker.check("count", source,
+                         {"left":"3", "right":"2", "berries":"32"}, "32", ["3","2"]))
 
     def test_unique_ids_and_required_fields(self):
         self.assertEqual(len(lessons), len({x["id"] for x in lessons}))
@@ -77,7 +98,7 @@ class ServerTests(unittest.TestCase):
         cls.thread.join()
 
     def test_assets(self):
-        for path in ("/", "/lessons.json", "/app.js", "/worker.js", "/checker.py", "/style.css", "/stage.mjs", "/world.svg", "/world-wide.svg"):
+        for path in ("/", "/lessons.json", "/app.js", "/worker.js", "/checker.py", "/style.css", "/stage.mjs", "/world.svg", "/world-wide.svg", "/course.mjs"):
             with urlopen(self.base + path) as response:
                 self.assertEqual(response.status, 200)
                 self.assertTrue(response.read())

@@ -311,3 +311,24 @@ textarea { min-height: 270px; }
   .brand-icon { width: 36px; height: 36px; border-radius: 10px; }
   .brand-wordmark span { font-size: 8px; letter-spacing: 2px; }
 }
+
+/* Chapter navigation and standard-input preparation. */
+.chapter-picker { padding: 14px 14px 0; }
+.chapter-picker label { display: block; font-size: 10px; color: #7a876b; margin-bottom: 5px; }
+.chapter-picker select { width: 100%; min-width: 0; padding: 8px 5px; color: #365f47; border: 1px solid #d8e0c9; background: #f4f6e9; border-radius: 7px; font: inherit; font-size: 11px; }
+.input-panel { padding: 13px 18px; border-bottom: 1px solid #e0e5d5; background: #f2f5e7; }
+.input-panel h3 { margin: 0; font-size: 12px; }
+.input-panel p { font-size: 11px; margin: 5px 0 10px; }
+#input-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+#input-fields label { display: block; min-width: 0; font-size: 11px; color: #6c7c60; }
+#input-fields input { display: block; width: 100%; padding: 8px 10px; margin-top: 4px; border: 1px solid #cdd9be; border-radius: 6px; font: inherit; color: #365f47; background: #fffef8; }
+#input-fields input:focus-visible, .chapter-picker select:focus-visible { outline: 2px solid #bd9654; outline-offset: 2px; }
+.scene[data-picnic="true"] .actor-shadow { background: repeating-linear-gradient(45deg,#dfac8977 0 8px,#f2dfae99 8px 16px); width: 145px; height: 28px; left: calc(49% - 72px); filter: none; border: 2px solid #e8cd9d; border-radius: 50%; }
+@media(max-width:720px) { .scene[data-picnic="true"] .actor-shadow { left: calc(45% - 63px); width: 126px; height: 25px; } }
+
++.juice-cup { position: absolute; z-index: 4; left: calc(49% + 240px); bottom: 22px; width: 72px; text-align: center; }
++.glass { position: relative; overflow: hidden; margin: auto; width: 39px; height: 52px; border: 3px solid #f5f4d2; border-top-width: 2px; border-radius: 3px 3px 12px 12px; background: #e0f0d94d; transform: perspective(100px) rotateX(-8deg); }
++.juice-liquid { position: absolute; inset: auto 0 0; height: var(--fill,0%); background: linear-gradient(#efc35c,#dfa544); border-top: 3px solid #f8d77f; }
++#juice-amount { display: block; margin-top: 4px; padding: 3px; font-size: 9px; background: #fff4d8d9; border-radius: 4px; color: #6f7853; }
++@media(max-width:720px) { .juice-cup { left: 10px; bottom: 52px; width: 60px; } }
++

@@ -10,8 +10,9 @@ self.onmessage = async ({data}) => {
     runtime.globals.set("source_text", data.code);
     runtime.globals.set("lesson_id", data.id);
     runtime.globals.set("checker_text", checker);
+    runtime.globals.set("answers_json", JSON.stringify(data.answers || []));
     const raw = await runtime.runPythonAsync(`
-import io, json, traceback
+import io, json, traceback, sys
 from contextlib import redirect_stdout, redirect_stderr
 class LimitedOutput(io.StringIO):
     def write(self, value):
@@ -24,12 +25,17 @@ error = ""
 passed = False
 checks = {}
 exec(checker_text, checks)
+answers = json.loads(answers_json)
+previous_stdin = sys.stdin
+sys.stdin = io.StringIO("\\n".join(answers) + ("\\n" if answers else ""))
 try:
     with redirect_stdout(buffer), redirect_stderr(buffer):
         exec(compile(source_text, "adventure.py", "exec"), scope)
-    passed = checks["check"](lesson_id, source_text, scope, buffer.getvalue())
+    passed = checks["check"](lesson_id, source_text, scope, buffer.getvalue(), answers)
 except BaseException:
     error = traceback.format_exc(limit=3)
+finally:
+    sys.stdin = previous_stdin
 json.dumps({"output": buffer.getvalue(), "error": error, "passed": passed,
             "name": checks["scene_state"](scope).get("name", ""),
             "pet": checks["scene_state"](scope) if not error else {}})

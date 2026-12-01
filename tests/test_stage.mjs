@@ -29,3 +29,9 @@ test("Unicode character limits match Python string slicing", () => {
   assert.equal(readCompanion({name}).name, name);
   assert.equal(visualState([], {name:name + "🐰"}).name, name);
 });
+
+test("juice quantities persist without allowing invalid numeric values", () => {
+  assert.equal(readCompanion({juice:2.5}).juice, 2.5);
+  assert.equal(visualState([], {juice:2.5}).juice, 2.5);
+  for(const value of [NaN,Infinity,-1,1001,"2.5"]) assert.throws(() => readCompanion({juice:value}));
+});

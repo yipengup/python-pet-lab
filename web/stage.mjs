@@ -34,12 +34,13 @@ const ART = `
   </button>
   <div id="scene-effects" aria-hidden="true"></div>
   <div id="berry-basket" class="berry-basket" hidden><div id="berries-art" class="berries-art" aria-hidden="true"></div><span id="berries-count"></span></div>
+  <div id="juice-cup" class="juice-cup" hidden><div class="glass" aria-hidden="true"><div class="juice-liquid"></div></div><span id="juice-amount"></span></div>
   <div class="scene-sign" id="scene-sign">一颗等待问候的蛋</div>
   <div class="scene-controls"><button id="motion" aria-pressed="false">减少动态</button><button id="replay">重看孵化</button><button id="skip" hidden>跳过演出</button></div>`;
 
 export function visualState(completed, pet = {}) {
   const berries = Number.isSafeInteger(pet.berries) && pet.berries >= 0 ? pet.berries : null;
-  return {hatched: completed.length > 0, scarf: completed.includes("graduate"), berries,
+  return {juice: typeof pet.juice === "number" && Number.isFinite(pet.juice) && pet.juice >= 0 && pet.juice <= 1000 ? pet.juice : null, hatched: completed.length > 0, scarf: completed.includes("graduate"), berries,
     mood: typeof pet.mood === "string" ? Array.from(pet.mood).slice(0, 60).join("") : "",
     name: typeof pet.name === "string" ? Array.from(pet.name).slice(0, 40).join("") : ""};
 }
@@ -57,6 +58,10 @@ export function readCompanion(value) {
   if(value.berries !== undefined) {
     if(!Number.isInteger(value.berries) || value.berries < 0 || value.berries > 999999) throw new Error("莓果数量格式不正确");
     result.berries = value.berries;
+  }
+  if(value.juice !== undefined) {
+    if(typeof value.juice !== "number" || !Number.isFinite(value.juice) || value.juice < 0 || value.juice > 1000) throw new Error("果汁数量格式不正确");
+    result.juice = value.juice;
   }
   return result;
 }
@@ -96,6 +101,7 @@ export class PetStage {
     this.visual = visualState(completed, pet);
     this.host.dataset.hatched = String(this.visual.hatched);
     this.host.dataset.scarf = String(this.visual.scarf);
+    this.host.dataset.picnic = String(completed.includes("picnic"));
     this.el("pet").setAttribute("aria-label", this.visual.hatched ? "轻轻摸摸宠物" : "轻轻摸摸宠物蛋");
     this.el("replay").disabled = !this.visual.hatched || this.busy;
     this.el("scene-sign").textContent = this.visual.name || (this.visual.hatched ? "你的森林小伙伴" : "一颗等待问候的蛋");
@@ -104,6 +110,9 @@ export class PetStage {
       const berry = document.createElement("i"); berry.className = "berry"; berry.style.setProperty("--i",index); return berry;
     }));
     this.el("berries-count").textContent = this.visual.berries === null ? "" : `${this.visual.berries} 颗莓果${this.visual.berries > 12 ? " · 画面展示前 12 颗" : ""}`;
+    this.el("juice-cup").hidden = this.visual.juice === null;
+    this.el("juice-amount").textContent = this.visual.juice === null ? "" : `${Number(this.visual.juice.toFixed(3))} 升果汁`;
+    this.el("juice-cup").style.setProperty("--fill", `${Math.min((this.visual.juice || 0) / 3, 1) * 100}%`);
     const mood = document.getElementById("pet-mood"); if(mood) mood.textContent = this.visual.mood || (this.visual.hatched ? "对世界充满好奇" : "等待相遇");
     const memories = document.getElementById("memories");
     if(memories) {for(const item of memories.querySelectorAll("[data-memory]")) {const unlocked = completed.includes(item.dataset.memory); item.classList.toggle("unlocked", unlocked); item.setAttribute("aria-label", `${item.dataset.label}${unlocked ? "，已获得" : "，尚未获得"}`);}}
@@ -128,7 +137,7 @@ export class PetStage {
   }
   result(lesson, first, passed, celebration) {
     if(!passed) {this.effect("think", "嗯……程序跑起来了！再对照任务看看，我们一起找线索。"); return;}
-    const actions = {hello: first ? "hatch" : "happy", name:"name", food:"eat", mood:"happy", graduate:"graduate"};
+    const actions = {hello: first ? "hatch" : "happy", name:"name", food:"eat", mood:"happy", graduate:"graduate", owner:"name", greeting:"happy", count:"eat", juice:"happy", picnic:"graduate"};
     this.effect(actions[lesson] || "happy", celebration, lesson === "hello" && first ? 2800 : lesson === "graduate" && first ? 2600 : 1600);
   }
 }
