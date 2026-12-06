@@ -2,7 +2,7 @@
 import ast
 
 
-def check(lesson, source, state, output, inputs=None):
+def check(lesson, source, state, output, inputs=None, assessment=None):
     tree = ast.parse(source)
     calls = [n for n in ast.walk(tree) if isinstance(n, ast.Call)
              and isinstance(n.func, ast.Name) and n.func.id == "print"]
@@ -75,11 +75,12 @@ def check(lesson, source, state, output, inputs=None):
             except ValueError:
                 ok = False
     else:
-        raise ValueError("Unknown lesson")
+        from assessment import check_advanced
+        return check_advanced(source, state, output, inputs or [], assessment)
     return bool(ok)
 
 
-def scene_state(state):
+def scene_state(state, lesson=None):
     """Extract bounded plain data for the scene; never stringify arbitrary objects."""
     result = {}
     for key, limit in (("name", 40), ("mood", 60)):
@@ -88,7 +89,10 @@ def scene_state(state):
     berries = state.get("berries")
     if type(berries) is int and 0 <= berries <= 999999:
         result["berries"] = berries
+    for key in ("energy", "hunger"):
+        if type(state.get(key)) is int and 0 <= state[key] <= 100:
+            result[key] = state[key]
     total = state.get("total")
-    if type(total) in (int, float) and 0 <= total <= 1000:
+    if lesson == "juice" and type(total) in (int, float) and 0 <= total <= 1000:
         result["juice"] = total
     return result

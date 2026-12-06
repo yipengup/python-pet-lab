@@ -24,7 +24,7 @@ function persist() {
 function refresh() {
   const active = lessons[save.current];
   const chapter = CHAPTERS.find(item => item.id === active.chapter);
-  const label = `第${chapter.id === 1 ? "一" : "二"}章`;
+  const label = chapter.label;
   const progress = chapterProgress(lessons, save.completed, chapter.id);
   $("progress").textContent = `${progress.done} / ${progress.total}`;
   $("bar").max = progress.total; $("bar").value = progress.done;
@@ -35,7 +35,7 @@ function refresh() {
   $("map-heading").textContent = `${label} · ${chapter.title}`;
   $("chapter-select").value = String(chapter.id);
   $("next").hidden = !save.completed.includes(active.id) || save.current >= lessons.length - 1;
-  $("next").textContent = lessons[save.current + 1]?.chapter !== active.chapter ? "开启第二章 →" : "前往下一关 →";
+  $("next").textContent = lessons[save.current + 1]?.chapter !== active.chapter ? `开启${CHAPTERS.find(item => item.id === lessons[save.current + 1]?.chapter)?.label || "新章节"}` : "前往下一关";
   stage.sync(save.completed, {name:save.name, ...scenePet});
   $("pet-name").textContent = scenePet.name || save.name || (save.completed.length ? "刚认识的小伙伴" : "尚未孵化的伙伴");
   $("lessons").replaceChildren(...lessons.map((lesson,index) => ({lesson,index})).filter(item => item.lesson.chapter === active.chapter).map(({lesson,index}, position) => {
@@ -55,6 +55,14 @@ function select(index) {
   const lesson = lessons[index];
   for (const field of ["title","concept","story","goal","knowledge","challenge","solution"]) $(field).textContent = lesson[field];
   $("code").value = save.drafts[lesson.id] ?? lesson.starter;
+  $("fixture-panel").hidden = !Object.keys(lesson.files || {}).length;
+  $("fixture-files").replaceChildren(...Object.entries(lesson.files || {}).map(([filename, content]) => {
+    const details = document.createElement("details"); const title = document.createElement("summary");
+    title.textContent = filename; const code = document.createElement("pre"); code.textContent = content;
+    details.append(title, code); return details;
+  }));
+  $("lab-panel").hidden = !lesson.lab;
+  $("lab-link").href = `practice-guide.html#${lesson.lab || "environment"}`;
   $("input-panel").hidden = !lesson.inputs?.length;
   $("input-fields").replaceChildren(...(lesson.inputs || []).map((spec, position) => {
     const label = document.createElement("label"); label.textContent = `${position + 1}. ${spec.label}`;
@@ -80,6 +88,7 @@ function stop(message = true) {
   stage.idle();
   if (worker) {worker.terminate(); worker = null; if(message) {$("feedback").textContent = "已停止。检查循环或减少任务量后，可以重新运行。"; $("output").textContent = "（运行已停止）"; stage.idle("先歇一下，准备好后我们再试一次。 ");}}
   $("run").disabled = false; $("stop").disabled = true;
+  for(const field of $("input-fields").querySelectorAll("input")) field.disabled = false;
   $("runtime").textContent = "Python 在浏览器运行，你可以随时停止。";
 }
 function timeout(ms, text) { clearTimeout(timer); timer = setTimeout(() => {stop(false); $("feedback").textContent = text;}, ms); }
@@ -91,6 +100,7 @@ $("run").onclick = () => {
   $("feedback").textContent = ""; $("feedback").className = "";
   $("output").textContent = "正在准备 Python…首次需要下载运行时，请保持联网。";
   $("runtime").textContent = "加载运行时中，可点击停止取消。";
+  for(const field of $("input-fields").querySelectorAll("input")) field.disabled = true;
   stage.thinking();
   worker = new Worker("worker.js");
   timeout(120000,"运行时加载超时，请检查网络能否访问 cdn.jsdelivr.net，然后重试。");
@@ -104,7 +114,7 @@ $("run").onclick = () => {
     if(data.error) {
       stage.effect("think", "没关系，我们一起看看哪里需要调整。", 1800);
       $("output").textContent += "\n" + data.error;
-      $("feedback").textContent = /SyntaxError/.test(data.error) ? "语法提示：检查英文引号、括号是否配对，以及冒号和缩进。" : /NameError/.test(data.error) ? "变量提示：先给变量赋值，再使用它，并检查名字是否拼写一致。" : /EOFError/.test(data.error) ? "输入提示：回答已经读完。检查 input() 次数是否与下方准备的回答数量一致。" : /ValueError/.test(data.error) ? "转换提示：int() 需要整数文字，float() 可以读取小数。检查准备的回答里是否有不能转换的内容。" : /TypeError/.test(data.error) ? "类型提示：input() 读到的是文字。计算前试着用 int() 或 float() 转换。" : "看报错末尾和 adventure.py 的行号，修改后再试。出错也是探索的一部分。";
+      $("feedback").textContent = /SyntaxError/.test(data.error) ? "语法提示：检查英文引号、括号是否配对，以及冒号和缩进。" : /NameError/.test(data.error) ? "变量提示：先给变量赋值，再使用它，并检查名字是否拼写一致。" : /EOFError/.test(data.error) ? "输入提示：回答已经读完。检查 input() 次数是否与下方准备的回答数量一致。" : /ValueError/.test(data.error) ? "转换提示：int() 需要整数文字，float() 可以读取小数。检查准备的回答里是否有不能转换的内容。" : /TypeError/.test(data.error) ? "类型提示：input() 读到的是文字。计算前试着用 int() 或 float() 转换。" : /IndentationError/.test(data.error) ? "缩进提示：同一个代码块使用相同缩进，建议每层四个空格。" : /FileNotFoundError/.test(data.error) ? "文件提示：每次网页运行都有新目录。检查配套文件名称，或先用代码创建文件；本地实验可以持久保存。" : /KeyError/.test(data.error) ? "字典提示：检查键的拼写，读取可选字段可尝试 get()。" : /IndexError/.test(data.error) ? "索引提示：列表从 0 开始编号，检查索引是否超出范围。" : "看报错末尾和 adventure.py 的行号，修改后再试。出错也是探索的一部分。";
     } else if(data.passed) {
       const first = !save.completed.includes(lesson.id);
       if(first) save.completed.push(lesson.id);
@@ -117,7 +127,7 @@ $("run").onclick = () => {
       $("next").hidden = save.current === lessons.length - 1;
     } else {stage.result(lesson.id, false, false, ""); $("feedback").textContent = "代码运行成功！还差一点：" + lesson.goal;}
   };
-  worker.postMessage({code:$("code").value,id:lesson.id,answers:[...$("input-fields").querySelectorAll("input")].map(field => field.value)});
+  worker.postMessage({code:$("code").value,id:lesson.id,answers:[...$("input-fields").querySelectorAll("input")].map(field => field.value),files:lesson.files || {},assessment:lesson.assessment ? {...lesson.assessment,solution:lesson.solution,files:lesson.files || {}} : null});
 };
 $("stop").onclick = () => stop();
 $("next").onclick = () => select(save.current + 1);
@@ -140,6 +150,9 @@ $("savefile").onchange = async event => {
 try {
   const response = await fetch("lessons.json"); if(!response.ok) throw new Error("关卡加载失败"); lessons = await response.json();
   try {const saved = localStorage.getItem(KEY); if(saved) save = validate(JSON.parse(saved));} catch {$("pet-speech").textContent = "旧存档无法读取，已开始新旅程。";}
+  $("chapter-select").replaceChildren(...CHAPTERS.map(chapter => {
+    const option = document.createElement("option"); option.value = chapter.id; option.textContent = `${chapter.label} · ${chapter.title}`; return option;
+  }));
   scenePet = save.companion || {};
   select(save.current);
 } catch(error) {$("output").textContent = "启动失败：" + error.message + "。请通过 python app.py 启动，不要直接打开 HTML 文件。"; $("run").disabled = true;}

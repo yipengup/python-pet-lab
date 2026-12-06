@@ -7,7 +7,9 @@ test("old five-lesson progress stays in chapter one and chapter two starts empty
   const completed = ["hello","name","food","mood","graduate"];
   assert.deepEqual(chapterProgress(lessons,completed,1),{done:5,total:5});
   assert.deepEqual(chapterProgress(lessons,completed,2),{done:0,total:5});
-  assert.equal(CHAPTERS.length,2);
+  assert.equal(CHAPTERS.length,10);
+  assert.equal(lessons.length,50);
+  for(const chapter of CHAPTERS) assert.equal(lessons.filter(item => item.chapter === chapter.id).length,5);
   assert.equal(lessons[4].id,"graduate");
 });
 test("answer storage accepts old saves and rejects malformed data", () => {

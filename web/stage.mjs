@@ -59,6 +59,12 @@ export function readCompanion(value) {
     if(!Number.isInteger(value.berries) || value.berries < 0 || value.berries > 999999) throw new Error("莓果数量格式不正确");
     result.berries = value.berries;
   }
+  for(const key of ["energy","hunger"]) {
+    if(value[key] !== undefined) {
+      if(!Number.isInteger(value[key]) || value[key] < 0 || value[key] > 100) throw new Error("体力或饥饿值格式不正确");
+      result[key] = value[key];
+    }
+  }
   if(value.juice !== undefined) {
     if(typeof value.juice !== "number" || !Number.isFinite(value.juice) || value.juice < 0 || value.juice > 1000) throw new Error("果汁数量格式不正确");
     result.juice = value.juice;
@@ -113,6 +119,8 @@ export class PetStage {
     this.el("juice-cup").hidden = this.visual.juice === null;
     this.el("juice-amount").textContent = this.visual.juice === null ? "" : `${Number(this.visual.juice.toFixed(3))} 升果汁`;
     this.el("juice-cup").style.setProperty("--fill", `${Math.min((this.visual.juice || 0) / 3, 1) * 100}%`);
+    const vitals = document.getElementById("pet-vitals");
+    if(vitals) vitals.textContent = [Number.isInteger(pet.energy) ? `体力 ${pet.energy}` : "",Number.isInteger(pet.hunger) ? `饥饿 ${pet.hunger}` : ""].filter(Boolean).join(" · ");
     const mood = document.getElementById("pet-mood"); if(mood) mood.textContent = this.visual.mood || (this.visual.hatched ? "对世界充满好奇" : "等待相遇");
     const memories = document.getElementById("memories");
     if(memories) {for(const item of memories.querySelectorAll("[data-memory]")) {const unlocked = completed.includes(item.dataset.memory); item.classList.toggle("unlocked", unlocked); item.setAttribute("aria-label", `${item.dataset.label}${unlocked ? "，已获得" : "，尚未获得"}`);}}
@@ -138,6 +146,6 @@ export class PetStage {
   result(lesson, first, passed, celebration) {
     if(!passed) {this.effect("think", "嗯……程序跑起来了！再对照任务看看，我们一起找线索。"); return;}
     const actions = {hello: first ? "hatch" : "happy", name:"name", food:"eat", mood:"happy", graduate:"graduate", owner:"name", greeting:"happy", count:"eat", juice:"happy", picnic:"graduate"};
-    this.effect(actions[lesson] || "happy", celebration, lesson === "hello" && first ? 2800 : lesson === "graduate" && first ? 2600 : 1600);
+    this.effect(actions[lesson] || (["care_plan","safe_steps","care_skill","shop_data","trail_stream","typed_pet","release_plan","graduation"].includes(lesson) ? "graduate" : "happy"), celebration, lesson === "hello" && first ? 2800 : lesson === "graduate" && first ? 2600 : 1600);
   }
 }

@@ -210,5 +210,1606 @@
         "value": "3"
       }
     ]
+  },
+  {
+    "id": "hungry",
+    "chapter": 3,
+    "title": "01 · 肚子里的小警报",
+    "concept": "比较与 if / else",
+    "story": "小伙伴不会表达饥饿，需要你替它判断。",
+    "goal": "读取整数 hunger；达到 60 时把 mood 设为“想吃饭”，否则设为“想玩耍”，输出 mood。",
+    "knowledge": ">= 表示大于或等于。if 后面写条件并加冒号，下一行缩进四个空格；else 处理另一种情况。先试 59、60、61，看边界属于哪一边。",
+    "starter": "hunger = int(input(\"饥饿值？\"))\nmood = \"\"\n# 根据 hunger 决定 mood\nprint(mood)\n",
+    "solution": "hunger = int(input(\"饥饿值？\"))\nif hunger >= 60:\n    mood = \"想吃饭\"\nelse:\n    mood = \"想玩耍\"\nprint(mood)\n",
+    "hints": [
+      "先明确这关要练习：比较与 if / else。可以从下面的开头继续写，变量名和目标保持一致：\nhunger = int(input(\"饥饿值？\"))\nif hunger >= 60:\n\n再补上剩余处理和输出，先验证一个正常情况。",
+      "hunger = int(input(\"饥饿值？\"))\nif hunger >= 60:\n    mood = \"想吃饭\"\nelse:\n    mood = \"想玩耍\"\nprint(mood)"
+    ],
+    "celebration": "小肚子警报亮起来了，它终于能告诉你什么时候想吃饭。",
+    "challenge": "试试 59、60、61；把阈值改成 70，解释为什么边界结果改变。",
+    "assessment": {
+      "variables": [
+        "mood"
+      ],
+      "nodes": [
+        "If"
+      ],
+      "calls": [],
+      "functions": {},
+      "objects": []
+    },
+    "inputs": [
+      {
+        "label": "饥饿值（0～100）",
+        "value": "80"
+      }
+    ],
+    "variants": [
+      [
+        "59"
+      ],
+      [
+        "60"
+      ],
+      [
+        "0"
+      ]
+    ]
+  },
+  {
+    "id": "weather",
+    "chapter": 3,
+    "title": "02 · 门外是什么天气",
+    "concept": "elif 多分支",
+    "story": "小屋门口有晴天、雨天和未知天气三张牌。",
+    "goal": "读取 weather；晴天时 activity 为“散步”，雨天为“听雨”，其余为“在家休息”，输出 activity。",
+    "knowledge": "== 用于判断相等，= 用于赋值。elif 可以接在 if 后继续判断，匹配一个分支后不再执行其他分支。字符串比较要注意字是否完全一致。",
+    "starter": "weather = input(\"天气？\")\nactivity = \"\"\n# 用 if / elif / else 安排行程\nprint(activity)\n",
+    "solution": "weather = input(\"天气？\")\nif weather == \"晴天\":\n    activity = \"散步\"\nelif weather == \"雨天\":\n    activity = \"听雨\"\nelse:\n    activity = \"在家休息\"\nprint(activity)\n",
+    "hints": [
+      "先明确这关要练习：elif 多分支。可以从下面的开头继续写，变量名和目标保持一致：\nweather = input(\"天气？\")\nif weather == \"晴天\":\n\n再补上剩余处理和输出，先验证一个正常情况。",
+      "weather = input(\"天气？\")\nif weather == \"晴天\":\n    activity = \"散步\"\nelif weather == \"雨天\":\n    activity = \"听雨\"\nelse:\n    activity = \"在家休息\"\nprint(activity)"
+    ],
+    "celebration": "小伙伴收起雨伞，照着你的安排开始了今天的行程。",
+    "challenge": "增加一个“下雪”分支，安排“堆雪人”；再试试带空格的天气文字。",
+    "assessment": {
+      "variables": [
+        "activity"
+      ],
+      "nodes": [
+        "If"
+      ],
+      "calls": [],
+      "functions": {},
+      "objects": []
+    },
+    "inputs": [
+      {
+        "label": "天气",
+        "value": "晴天"
+      }
+    ],
+    "variants": [
+      [
+        "雨天"
+      ],
+      [
+        "大风"
+      ]
+    ]
+  },
+  {
+    "id": "gate",
+    "chapter": 3,
+    "title": "03 · 森林入口的约定",
+    "concept": "and / or 与布尔值",
+    "story": "有体力而且有地图，才能安全出发。",
+    "goal": "读取 energy 和 has_map（输入“有”表示有地图）；energy 至少 30 且有地图时 can_go 为 True，否则为 False，输出 can_go。",
+    "knowledge": "True 和 False 是布尔值，不是带引号的文字。and 要求两边都成立，or 只需要一边成立。可以把条件判断的结果直接保存到变量里。",
+    "starter": "energy = int(input(\"体力？\"))\nhas_map = input(\"有地图吗？\") == \"有\"\ncan_go = False\nprint(can_go)\n",
+    "solution": "energy = int(input(\"体力？\"))\nhas_map = input(\"有地图吗？\") == \"有\"\ncan_go = energy >= 30 and has_map\nprint(can_go)\n",
+    "hints": [
+      "先明确这关要练习：and / or 与布尔值。可以从下面的开头继续写，变量名和目标保持一致：\nenergy = int(input(\"体力？\"))\nhas_map = input(\"有地图吗？\") == \"有\"\n\n再补上剩余处理和输出，先验证一个正常情况。",
+      "energy = int(input(\"体力？\"))\nhas_map = input(\"有地图吗？\") == \"有\"\ncan_go = energy >= 30 and has_map\nprint(can_go)"
+    ],
+    "celebration": "森林入口的路牌读懂了你的条件，伙伴安全地作出了决定。",
+    "challenge": "把 and 改成 or，找出一组会错误放行的数据，再改回来。",
+    "assessment": {
+      "variables": [
+        "can_go"
+      ],
+      "nodes": [
+        "BoolOp"
+      ],
+      "calls": [],
+      "functions": {},
+      "objects": []
+    },
+    "inputs": [
+      {
+        "label": "体力",
+        "value": "45"
+      },
+      {
+        "label": "地图（有/无）",
+        "value": "有"
+      }
+    ],
+    "variants": [
+      [
+        "29",
+        "有"
+      ],
+      [
+        "30",
+        "无"
+      ],
+      [
+        "30",
+        "有"
+      ]
+    ]
+  },
+  {
+    "id": "shop_guard",
+    "chapter": 3,
+    "title": "04 · 不透支的零食店",
+    "concept": "嵌套判断与余额更新",
+    "story": "一份零食售价 3 金币，你想避免伙伴透支。",
+    "goal": "读取 coins。至少 3 金币时 result 为“买到了”、coins 减少 3；否则 result 为“金币不足”、coins 不变。输出 result 和 coins。",
+    "knowledge": "修改变量可以使用 coins = coins - 3，也可以用 coins -= 3。扣款必须放在购买成功的分支里；测试余额 2、3、4，确保不会出现负数。",
+    "starter": "coins = int(input(\"你有几枚金币？\"))\nresult = \"\"\n# 判断能不能买，再决定是否扣款\nprint(result)\nprint(coins)\n",
+    "solution": "coins = int(input(\"你有几枚金币？\"))\nif coins >= 3:\n    coins -= 3\n    result = \"买到了\"\nelse:\n    result = \"金币不足\"\nprint(result)\nprint(coins)\n",
+    "hints": [
+      "先明确这关要练习：嵌套判断与余额更新。可以从下面的开头继续写，变量名和目标保持一致：\ncoins = int(input(\"你有几枚金币？\"))\nif coins >= 3:\n\n再补上剩余处理和输出，先验证一个正常情况。",
+      "coins = int(input(\"你有几枚金币？\"))\nif coins >= 3:\n    coins -= 3\n    result = \"买到了\"\nelse:\n    result = \"金币不足\"\nprint(result)\nprint(coins)"
+    ],
+    "celebration": "店主找好了零钱，伙伴的钱包没有出现负数。",
+    "challenge": "试试 0、2、3、4 枚金币；如果把扣款放到 if 外面，会发生什么？",
+    "assessment": {
+      "variables": [
+        "result",
+        "coins"
+      ],
+      "nodes": [
+        "If"
+      ],
+      "calls": [],
+      "functions": {},
+      "objects": []
+    },
+    "inputs": [
+      {
+        "label": "金币数量",
+        "value": "5"
+      }
+    ],
+    "variants": [
+      [
+        "2"
+      ],
+      [
+        "3"
+      ],
+      [
+        "0"
+      ]
+    ]
+  },
+  {
+    "id": "care_plan",
+    "chapter": 3,
+    "title": "05 · 今天先做什么",
+    "concept": "条件综合挑战",
+    "story": "吃饭、睡觉和玩耍都重要，先后顺序由你安排。",
+    "goal": "读取 hunger、energy：饥饿值 >=60 优先令 action 为“喂食”；否则体力 <30 为“睡觉”；其余为“玩耍”。输出 action。",
+    "knowledge": "分支顺序也是程序规则的一部分。当饥饿和疲劳同时成立时，前面的条件先匹配。本关不增加新语法，先在纸上写出三个情况，再实现。",
+    "starter": "hunger = int(input(\"饥饿值？\"))\nenergy = int(input(\"体力？\"))\n# 先喂食，再考虑睡觉，最后玩耍\n",
+    "solution": "hunger = int(input(\"饥饿值？\"))\nenergy = int(input(\"体力？\"))\nif hunger >= 60:\n    action = \"喂食\"\nelif energy < 30:\n    action = \"睡觉\"\nelse:\n    action = \"玩耍\"\nprint(action)\n",
+    "hints": [
+      "先明确这关要练习：条件综合挑战。可以从下面的开头继续写，变量名和目标保持一致：\nhunger = int(input(\"饥饿值？\"))\nenergy = int(input(\"体力？\"))\n\n再补上剩余处理和输出，先验证一个正常情况。",
+      "hunger = int(input(\"饥饿值？\"))\nenergy = int(input(\"体力？\"))\nif hunger >= 60:\n    action = \"喂食\"\nelif energy < 30:\n    action = \"睡觉\"\nelse:\n    action = \"玩耍\"\nprint(action)"
+    ],
+    "celebration": "一天的照顾顺序排好了，先解决最重要的小愿望。",
+    "challenge": "同时饥饿和疲劳时，交换前两个分支的顺序，解释规则如何改变。",
+    "assessment": {
+      "variables": [
+        "action"
+      ],
+      "nodes": [
+        "If"
+      ],
+      "calls": [],
+      "functions": {},
+      "objects": []
+    },
+    "inputs": [
+      {
+        "label": "饥饿值",
+        "value": "70"
+      },
+      {
+        "label": "体力",
+        "value": "20"
+      }
+    ],
+    "variants": [
+      [
+        "59",
+        "29"
+      ],
+      [
+        "59",
+        "30"
+      ],
+      [
+        "60",
+        "100"
+      ]
+    ]
+  },
+  {
+    "id": "morning",
+    "chapter": 4,
+    "title": "01 · 三声早安",
+    "concept": "for 与 range",
+    "story": "小伙伴喜欢每天听三声早安。",
+    "goal": "使用 for 和 range 循环输出三行“早安”，同时将 greetings 记录为 3。",
+    "knowledge": "range(3) 依次给出 0、1、2，不包括 3。循环体要缩进。把计数初始值放在循环外，循环中每次加一，观察输出行数。",
+    "starter": "greetings = 0\n# 循环三次，输出早安并计数\n",
+    "solution": "greetings = 0\nfor _ in range(3):\n    print(\"早安\")\n    greetings += 1\n",
+    "hints": [
+      "先明确这关要练习：for 与 range。可以从下面的开头继续写，变量名和目标保持一致：\ngreetings = 0\nfor _ in range(3):\n\n再补上剩余处理和输出，先验证一个正常情况。",
+      "greetings = 0\nfor _ in range(3):\n    print(\"早安\")\n    greetings += 1"
+    ],
+    "celebration": "三声早安在林间回荡，它也向你挥了三次爪子。",
+    "challenge": "把次数改成 1 和 5；再试试 range(1,4)，比较迭代值与输出次数。",
+    "assessment": {
+      "variables": [
+        "greetings"
+      ],
+      "nodes": [
+        "For"
+      ],
+      "calls": [
+        "range"
+      ],
+      "functions": {},
+      "objects": []
+    }
+  },
+  {
+    "id": "collect",
+    "chapter": 4,
+    "title": "02 · 沿路收集莓果",
+    "concept": "循环累加",
+    "story": "路上依次有 1、2、3、4 颗莓果。",
+    "goal": "使用 for 遍历 range(1,5)，把每次得到的数字累加到 berries，输出 berries。",
+    "knowledge": "range(1,5) 从 1 开始，到 5 之前结束。累加器需要先设为 0。不要在循环内部反复将累加器清零，否则只会留下最后一次的数字。",
+    "starter": "berries = 0\n# 依次累加 1 到 4\nprint(berries)\n",
+    "solution": "berries = 0\nfor found in range(1,5):\n    berries += found\nprint(berries)\n",
+    "hints": [
+      "先明确这关要练习：循环累加。可以从下面的开头继续写，变量名和目标保持一致：\nberries = 0\nfor found in range(1,5):\n\n再补上剩余处理和输出，先验证一个正常情况。",
+      "berries = 0\nfor found in range(1,5):\n    berries += found\nprint(berries)"
+    ],
+    "celebration": "沿路的小莓果都装进了篮子，一颗也没有漏掉。",
+    "challenge": "改为收集 1 到 10；试着把清零放进循环，解释为什么结果不对。",
+    "assessment": {
+      "variables": [
+        "berries"
+      ],
+      "nodes": [
+        "For"
+      ],
+      "calls": [
+        "range"
+      ],
+      "functions": {},
+      "objects": []
+    }
+  },
+  {
+    "id": "rest_loop",
+    "chapter": 4,
+    "title": "03 · 休息到精神饱满",
+    "concept": "while 与退出条件",
+    "story": "一次休息恢复 10 点体力，恢复到至少 50 才出门。",
+    "goal": "读取 energy；使用 while 每次加 10，直到 energy >=50，记录 rests 次数，输出 energy 和 rests。",
+    "knowledge": "while 在每轮开始前检查条件。循环中必须改变影响条件的变量，否则可能一直运行。初始体力已经足够时，循环执行零次也是正确的。",
+    "starter": "energy = int(input(\"当前体力？\"))\nrests = 0\n# 体力不足 50 时继续休息\nprint(energy)\nprint(rests)\n",
+    "solution": "energy = int(input(\"当前体力？\"))\nrests = 0\nwhile energy < 50:\n    energy += 10\n    rests += 1\nprint(energy)\nprint(rests)\n",
+    "hints": [
+      "先明确这关要练习：while 与退出条件。可以从下面的开头继续写，变量名和目标保持一致：\nenergy = int(input(\"当前体力？\"))\nrests = 0\n\n再补上剩余处理和输出，先验证一个正常情况。",
+      "energy = int(input(\"当前体力？\"))\nrests = 0\nwhile energy < 50:\n    energy += 10\n    rests += 1\nprint(energy)\nprint(rests)"
+    ],
+    "celebration": "小伙伴伸了个懒腰：现在精神足够，可以出门啦。",
+    "challenge": "从 49 和 50 开始分别休息，比较次数；每次恢复 7 点又会怎样？",
+    "assessment": {
+      "variables": [
+        "energy",
+        "rests"
+      ],
+      "nodes": [
+        "While"
+      ],
+      "calls": [],
+      "functions": {},
+      "objects": []
+    },
+    "inputs": [
+      {
+        "label": "体力",
+        "value": "25"
+      }
+    ],
+    "variants": [
+      [
+        "50"
+      ],
+      [
+        "0"
+      ],
+      [
+        "49"
+      ]
+    ]
+  },
+  {
+    "id": "stop_sign",
+    "chapter": 4,
+    "title": "04 · 遇见路牌就停下",
+    "concept": "break",
+    "story": "森林中有编号 1 到 5 的路牌，第三块写着“到此为止”。",
+    "goal": "循环访问 range(1,6)，遇到 3 时 break。将最后访问的路牌记为 last，最终输出 last（应为 2）。",
+    "knowledge": "break 立即结束当前循环；它后面的本轮语句不会执行。先判断路牌是否为 3，再记录 last，想一想交换顺序会有什么变化。",
+    "starter": "last = 0\nfor sign in range(1,6):\n    # 遇到 3 先停止\n    last = sign\nprint(last)\n",
+    "solution": "last = 0\nfor sign in range(1,6):\n    if sign == 3:\n        break\n    last = sign\nprint(last)\n",
+    "hints": [
+      "先明确这关要练习：break。可以从下面的开头继续写，变量名和目标保持一致：\nlast = 0\nfor sign in range(1,6):\n\n再补上剩余处理和输出，先验证一个正常情况。",
+      "last = 0\nfor sign in range(1,6):\n    if sign == 3:\n        break\n    last = sign\nprint(last)"
+    ],
+    "celebration": "看到第三块路牌时，它停下了脚步，没有闯进未知区域。",
+    "challenge": "把停止路牌改成 5；如果先记录 last 再 break，结果会有什么不同？",
+    "assessment": {
+      "variables": [
+        "last"
+      ],
+      "nodes": [
+        "For",
+        "Break"
+      ],
+      "calls": [],
+      "functions": {},
+      "objects": []
+    }
+  },
+  {
+    "id": "safe_steps",
+    "chapter": 4,
+    "title": "05 · 跳过泥坑的远足",
+    "concept": "continue 与循环综合",
+    "story": "六块石头中，偶数编号旁有泥坑。",
+    "goal": "循环访问 1～6，用 continue 跳过偶数。将其余编号累加到 steps，输出 steps。",
+    "knowledge": "% 是求余数，number % 2 == 0 表示偶数。continue 跳过本轮剩余操作，然后开始下一轮。与 break 对比：一个跳过一轮，一个结束整个循环。",
+    "starter": "steps = 0\n# 遍历 1 到 6，跳过偶数\nprint(steps)\n",
+    "solution": "steps = 0\nfor number in range(1,7):\n    if number % 2 == 0:\n        continue\n    steps += number\nprint(steps)\n",
+    "hints": [
+      "先明确这关要练习：continue 与循环综合。可以从下面的开头继续写，变量名和目标保持一致：\nsteps = 0\nfor number in range(1,7):\n\n再补上剩余处理和输出，先验证一个正常情况。",
+      "steps = 0\nfor number in range(1,7):\n    if number % 2 == 0:\n        continue\n    steps += number\nprint(steps)"
+    ],
+    "celebration": "它轻巧地跳过泥坑，鞋子和冒险心情都保住了。",
+    "challenge": "记录真正访问的编号；把 continue 改成 break，比较两条路线。",
+    "assessment": {
+      "variables": [
+        "steps"
+      ],
+      "nodes": [
+        "For",
+        "Continue"
+      ],
+      "calls": [],
+      "functions": {},
+      "objects": []
+    }
+  },
+  {
+    "id": "say_hello",
+    "chapter": 5,
+    "title": "01 · 随时可以打招呼",
+    "concept": "定义与调用函数",
+    "story": "小伙伴想把打招呼变成随时可以使用的技能。",
+    "goal": "定义 greet(name)，返回“你好，名字”。调用 greet(\"小芽\") 得到 message 并输出。",
+    "knowledge": "def 定义函数，参数是函数接收的信息。return 把结果交给调用者；print 只是显示内容。定义函数不会自动调用它，要写 greet(...) 才会执行。",
+    "starter": "def greet(name):\n    # 返回一句带名字的问候\n    pass\n\nmessage = greet(\"小芽\")\nprint(message)\n",
+    "solution": "def greet(name):\n    return f\"你好，{name}\"\n\nmessage = greet(\"小芽\")\nprint(message)\n",
+    "hints": [
+      "先明确这关要练习：定义与调用函数。可以从下面的开头继续写，变量名和目标保持一致：\ndef greet(name):\n    return f\"你好，{name}\"\n\n再补上剩余处理和输出，先验证一个正常情况。",
+      "def greet(name):\n    return f\"你好，{name}\"\n\nmessage = greet(\"小芽\")\nprint(message)"
+    ],
+    "celebration": "问候成了随时可用的小技能，每个朋友都能收到自己的名字。",
+    "challenge": "连续问候三个人；把 return 改成 print，再观察 message 的值。",
+    "assessment": {
+      "variables": [
+        "message"
+      ],
+      "nodes": [
+        "FunctionDef"
+      ],
+      "calls": [],
+      "functions": {
+        "greet": [
+          [
+            "阿明"
+          ],
+          [
+            "小叶"
+          ],
+          [
+            "Python"
+          ]
+        ]
+      },
+      "objects": []
+    }
+  },
+  {
+    "id": "feed_skill",
+    "chapter": 5,
+    "title": "02 · 不会喂成负数",
+    "concept": "参数与返回值",
+    "story": "喂食一次降低 20 点饥饿值，但不能小于零。",
+    "goal": "定义 feed(hunger)，返回 max(0,hunger-20)。把 feed(65) 保存为 remaining 并输出。",
+    "knowledge": "函数可以把规则集中在一个地方。max(a,b) 返回较大的值。检查 hunger 为 0、10、20、65 时的结果，确保函数在边界也可靠。",
+    "starter": "def feed(hunger):\n    pass\n\nremaining = feed(65)\nprint(remaining)\n",
+    "solution": "def feed(hunger):\n    return max(0,hunger-20)\n\nremaining = feed(65)\nprint(remaining)\n",
+    "hints": [
+      "先明确这关要练习：参数与返回值。可以从下面的开头继续写，变量名和目标保持一致：\ndef feed(hunger):\n    return max(0,hunger-20)\n\n再补上剩余处理和输出，先验证一个正常情况。",
+      "def feed(hunger):\n    return max(0,hunger-20)\n\nremaining = feed(65)\nprint(remaining)"
+    ],
+    "celebration": "喂食技能准备好了，哪怕只饿一点也不会喂成负数。",
+    "challenge": "测试 0、19、20、21；再给函数增加 amount 参数，自由调节份量。",
+    "assessment": {
+      "variables": [
+        "remaining"
+      ],
+      "nodes": [
+        "FunctionDef"
+      ],
+      "calls": [],
+      "functions": {
+        "feed": [
+          [
+            0
+          ],
+          [
+            10
+          ],
+          [
+            20
+          ],
+          [
+            65
+          ]
+        ]
+      },
+      "objects": []
+    }
+  },
+  {
+    "id": "rest_skill",
+    "chapter": 5,
+    "title": "03 · 可调节的休息技能",
+    "concept": "默认参数",
+    "story": "短睡恢复 10 点，长睡可以指定恢复量。",
+    "goal": "定义 rest(energy, amount=10)，返回不超过 100 的新体力。将 rest(95) 记为 energy 并输出。",
+    "knowledge": "默认参数让调用者可以省略某个参数。min(100,...) 把数值限制在上限。参数只在函数内部使用，不需要修改外面的同名变量。",
+    "starter": "def rest(energy, amount=10):\n    pass\n\nenergy = rest(95)\nprint(energy)\n",
+    "solution": "def rest(energy, amount=10):\n    return min(100,energy+amount)\n\nenergy = rest(95)\nprint(energy)\n",
+    "hints": [
+      "先明确这关要练习：默认参数。可以从下面的开头继续写，变量名和目标保持一致：\ndef rest(energy, amount=10):\n    return min(100,energy+amount)\n\n再补上剩余处理和输出，先验证一个正常情况。",
+      "def rest(energy, amount=10):\n    return min(100,energy+amount)\n\nenergy = rest(95)\nprint(energy)"
+    ],
+    "celebration": "短睡和长睡都有了安排，体力条不会冲过上限。",
+    "challenge": "分别调用 rest(30)、rest(30,25)、rest(99,10)，解释默认参数何时使用。",
+    "assessment": {
+      "variables": [
+        "energy"
+      ],
+      "nodes": [
+        "FunctionDef"
+      ],
+      "calls": [],
+      "functions": {
+        "rest": [
+          [
+            0
+          ],
+          [
+            95
+          ],
+          [
+            30,
+            20
+          ],
+          [
+            90,
+            50
+          ]
+        ]
+      },
+      "objects": []
+    }
+  },
+  {
+    "id": "scope",
+    "chapter": 5,
+    "title": "04 · 不会偷偷改掉金币",
+    "concept": "局部变量与纯函数",
+    "story": "商店希望计算余额，但不要偷偷修改外面的钱包。",
+    "goal": "定义 spend(coins,price)，余额足够返回 coins-price，否则返回原 coins。设置 coins=8，将 spend(coins,3) 存为 after；输出 after 和未改变的 coins。",
+    "knowledge": "参数相当于函数内的局部名字。用返回值表达变化，调用者决定是否更新自己的变量。这种写法更容易测试，也更容易复用。",
+    "starter": "def spend(coins, price):\n    pass\n\ncoins = 8\nafter = spend(coins,3)\nprint(after)\nprint(coins)\n",
+    "solution": "def spend(coins,price):\n    if coins >= price:\n        return coins-price\n    return coins\n\ncoins = 8\nafter = spend(coins,3)\nprint(after)\nprint(coins)\n",
+    "hints": [
+      "先明确这关要练习：局部变量与纯函数。可以从下面的开头继续写，变量名和目标保持一致：\ndef spend(coins,price):\n    if coins >= price:\n\n再补上剩余处理和输出，先验证一个正常情况。",
+      "def spend(coins,price):\n    if coins >= price:\n        return coins-price\n    return coins\n\ncoins = 8\nafter = spend(coins,3)\nprint(after)\nprint(coins)"
+    ],
+    "celebration": "小店给出计算结果，钱包仍由你自己决定什么时候更新。",
+    "challenge": "调用 spend 后不赋值，再把结果赋回 coins，比较两种行为。",
+    "assessment": {
+      "variables": [
+        "coins",
+        "after"
+      ],
+      "nodes": [
+        "FunctionDef"
+      ],
+      "calls": [],
+      "functions": {
+        "spend": [
+          [
+            8,
+            3
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "objects": []
+    }
+  },
+  {
+    "id": "care_skill",
+    "chapter": 5,
+    "title": "05 · 组合你的照顾技能",
+    "concept": "函数组合挑战",
+    "story": "把吃饭和休息组合成一天的照顾流程。",
+    "goal": "实现 feed(hunger) 降低 20 且最低为 0；rest(energy) 增加 10 且最高为 100。调用得到 hunger=feed(65)、energy=rest(95)，分别输出。",
+    "knowledge": "组合函数时，每个函数只负责一条明确规则。先独立验证两个函数，再组合调用。学习函数的目标是能拆解问题，而不只是减少几行代码。",
+    "starter": "# 分别定义 feed 和 rest\n# 再调用它们，得到新的 hunger 和 energy\n",
+    "solution": "def feed(hunger):\n    return max(0,hunger-20)\n\ndef rest(energy):\n    return min(100,energy+10)\n\nhunger = feed(65)\nenergy = rest(95)\nprint(hunger)\nprint(energy)\n",
+    "hints": [
+      "先明确这关要练习：函数组合挑战。可以从下面的开头继续写，变量名和目标保持一致：\ndef feed(hunger):\n    return max(0,hunger-20)\n\n再补上剩余处理和输出，先验证一个正常情况。",
+      "def feed(hunger):\n    return max(0,hunger-20)\n\ndef rest(energy):\n    return min(100,energy+10)\n\nhunger = feed(65)\nenergy = rest(95)\nprint(hunger)\nprint(energy)"
+    ],
+    "celebration": "你把小技能连成了一天的照顾流程，伙伴舒服地眯起了眼睛。",
+    "challenge": "增加 play(energy) 技能；每次消耗 10 点，但体力不足时保持原值。",
+    "assessment": {
+      "variables": [
+        "hunger",
+        "energy"
+      ],
+      "nodes": [
+        "FunctionDef"
+      ],
+      "calls": [],
+      "functions": {
+        "feed": [
+          [
+            0
+          ],
+          [
+            12
+          ],
+          [
+            90
+          ]
+        ],
+        "rest": [
+          [
+            0
+          ],
+          [
+            95
+          ],
+          [
+            100
+          ]
+        ]
+      },
+      "objects": []
+    }
+  },
+  {
+    "id": "backpack",
+    "chapter": 6,
+    "title": "01 · 第一个背包",
+    "concept": "列表与 append",
+    "story": "伙伴把地图和苹果放进背包，还想加一瓶药水。",
+    "goal": "创建 bag=[\"地图\",\"苹果\"]，用 append 加入“药水”；取第一个元素保存为 first，输出 bag 和 first。",
+    "knowledge": "列表用方括号保存一组有顺序的内容，索引从 0 开始。append 修改原列表，不需要把它的返回值赋给 bag。试试不存在的索引，观察 IndexError。",
+    "starter": "bag = [\"地图\",\"苹果\"]\n# 加入药水，再读取第一个元素\n",
+    "solution": "bag = [\"地图\",\"苹果\"]\nbag.append(\"药水\")\nfirst = bag[0]\nprint(bag)\nprint(first)\n",
+    "hints": [
+      "先明确这关要练习：列表与 append。可以从下面的开头继续写，变量名和目标保持一致：\nbag = [\"地图\",\"苹果\"]\nbag.append(\"药水\")\n\n再补上剩余处理和输出，先验证一个正常情况。",
+      "bag = [\"地图\",\"苹果\"]\nbag.append(\"药水\")\nfirst = bag[0]\nprint(bag)\nprint(first)"
+    ],
+    "celebration": "地图、苹果和药水都放好了，出门终于不用手忙脚乱。",
+    "challenge": "取最后一个物品；再取不存在的索引，读懂 IndexError 的含义。",
+    "assessment": {
+      "variables": [
+        "bag",
+        "first"
+      ],
+      "nodes": [],
+      "calls": [
+        "append"
+      ],
+      "functions": {},
+      "objects": []
+    }
+  },
+  {
+    "id": "pet_dict",
+    "chapter": 6,
+    "title": "02 · 伙伴的状态面板",
+    "concept": "字典与键",
+    "story": "名字和体力不适合只靠列表位置记忆。",
+    "goal": "创建 pet 字典，包含 name=\"小芽\"、energy=50；把 energy 增加 10，并把 pet[\"energy\"] 赋给 energy，输出 pet 和 energy。",
+    "knowledge": "字典用键描述值，例如 pet[\"energy\"]。键可以让数据含义更清楚。不存在的键会产生 KeyError；读取可选字段时，可以使用 pet.get(\"mood\",\"好奇\")。",
+    "starter": "pet = {\"name\":\"小芽\", \"energy\":50}\n# 更新体力，再读取 energy\n",
+    "solution": "pet = {\"name\":\"小芽\", \"energy\":50}\npet[\"energy\"] += 10\nenergy = pet[\"energy\"]\nprint(pet)\nprint(energy)\n",
+    "hints": [
+      "先明确这关要练习：字典与键。可以从下面的开头继续写，变量名和目标保持一致：\npet = {\"name\":\"小芽\", \"energy\":50}\npet[\"energy\"] += 10\n\n再补上剩余处理和输出，先验证一个正常情况。",
+      "pet = {\"name\":\"小芽\", \"energy\":50}\npet[\"energy\"] += 10\nenergy = pet[\"energy\"]\nprint(pet)\nprint(energy)"
+    ],
+    "celebration": "状态面板有了清楚的标签，小伙伴的体力一眼就能看懂。",
+    "challenge": "添加 mood；比较 pet[\"unknown\"] 与 pet.get(\"unknown\",\"未记录\")。",
+    "assessment": {
+      "variables": [
+        "pet",
+        "energy"
+      ],
+      "nodes": [],
+      "calls": [],
+      "functions": {},
+      "objects": []
+    }
+  },
+  {
+    "id": "inventory_total",
+    "chapter": 6,
+    "title": "03 · 清点物资",
+    "concept": "遍历字典",
+    "story": "背包里有不同种类和数量的物资，出门前要清点。",
+    "goal": "创建 inventory={\"莓果\":3,\"药水\":2,\"地图\":1}。用 for 遍历 inventory.values()，累加得到 total 并输出。",
+    "knowledge": "字典的 values() 给出所有值，items() 给出键和值。选择遍历对象时，先想清楚需要的是物品名、数量，还是两者。",
+    "starter": "inventory = {\"莓果\":3,\"药水\":2,\"地图\":1}\ntotal = 0\n# 遍历数量并累加\nprint(total)\n",
+    "solution": "inventory = {\"莓果\":3,\"药水\":2,\"地图\":1}\ntotal = 0\nfor count in inventory.values():\n    total += count\nprint(total)\n",
+    "hints": [
+      "先明确这关要练习：遍历字典。可以从下面的开头继续写，变量名和目标保持一致：\ninventory = {\"莓果\":3,\"药水\":2,\"地图\":1}\ntotal = 0\n\n再补上剩余处理和输出，先验证一个正常情况。",
+      "inventory = {\"莓果\":3,\"药水\":2,\"地图\":1}\ntotal = 0\nfor count in inventory.values():\n    total += count\nprint(total)"
+    ],
+    "celebration": "物资清点完毕，小伙伴把出发清单认真折好。",
+    "challenge": "用 items() 同时输出物品名与数量；再新增一种物品，检查总数是否更新。",
+    "assessment": {
+      "variables": [
+        "total"
+      ],
+      "nodes": [
+        "For"
+      ],
+      "calls": [
+        "values"
+      ],
+      "functions": {},
+      "objects": []
+    }
+  },
+  {
+    "id": "ready_tasks",
+    "chapter": 6,
+    "title": "04 · 筛选可以完成的任务",
+    "concept": "列表推导式",
+    "story": "任务需要的体力分别是 10、40、20，你现在有 25。",
+    "goal": "用列表推导式从 costs=[10,40,20] 筛选不超过 25 的数值，保存为 available 并输出。",
+    "knowledge": "[表达式 for 元素 in 序列 if 条件] 会创建新列表。先把它写成普通 for 和 if 理解，再尝试简写。推导式适合简单转换，复杂逻辑仍可用普通循环。",
+    "starter": "costs = [10,40,20]\n# 用列表推导式生成 available\n",
+    "solution": "costs = [10,40,20]\navailable = [cost for cost in costs if cost <= 25]\nprint(available)\n",
+    "hints": [
+      "先明确这关要练习：列表推导式。可以从下面的开头继续写，变量名和目标保持一致：\ncosts = [10,40,20]\navailable = [cost for cost in costs if cost <= 25]\n\n再补上剩余处理和输出，先验证一个正常情况。",
+      "costs = [10,40,20]\navailable = [cost for cost in costs if cost <= 25]\nprint(available)"
+    ],
+    "celebration": "任务板只留下现在能完成的挑战，冒险变得有条不紊。",
+    "challenge": "先写普通 for + if 版本；再筛选需要 20～40 点体力的任务。",
+    "assessment": {
+      "variables": [
+        "available"
+      ],
+      "nodes": [
+        "ListComp"
+      ],
+      "calls": [],
+      "functions": {},
+      "objects": []
+    }
+  },
+  {
+    "id": "shop_data",
+    "chapter": 6,
+    "title": "05 · 用数据驱动商店",
+    "concept": "字典、列表与函数",
+    "story": "你不想为每件商品复制一套购买代码。",
+    "goal": "实现 buy(coins,price)：足够时返回 {\"coins\":余额,\"ok\":True}，不足时原额返回且 ok=False。调用 buy(8,3) 保存 receipt，输出 receipt。",
+    "knowledge": "把购买结果组织成字典，调用者同时得到状态和余额。函数负责规则，商品列表只负责数据；后续新增商品时就可以复用这条规则。",
+    "starter": "def buy(coins, price):\n    pass\n\nreceipt = buy(8,3)\nprint(receipt)\n",
+    "solution": "def buy(coins,price):\n    if coins >= price:\n        return {\"coins\":coins-price,\"ok\":True}\n    return {\"coins\":coins,\"ok\":False}\n\nreceipt = buy(8,3)\nprint(receipt)\n",
+    "hints": [
+      "先明确这关要练习：字典、列表与函数。可以从下面的开头继续写，变量名和目标保持一致：\ndef buy(coins,price):\n    if coins >= price:\n\n再补上剩余处理和输出，先验证一个正常情况。",
+      "def buy(coins,price):\n    if coins >= price:\n        return {\"coins\":coins-price,\"ok\":True}\n    return {\"coins\":coins,\"ok\":False}\n\nreceipt = buy(8,3)\nprint(receipt)"
+    ],
+    "celebration": "小店学会用同一条购买规则服务不同的钱包。",
+    "challenge": "增加商品字典；分别购买不同商品，验证余额不足时不会扣款。",
+    "assessment": {
+      "variables": [
+        "receipt"
+      ],
+      "nodes": [
+        "FunctionDef"
+      ],
+      "calls": [],
+      "functions": {
+        "buy": [
+          [
+            8,
+            3
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            3
+          ]
+        ]
+      },
+      "objects": []
+    }
+  },
+  {
+    "id": "write_diary",
+    "chapter": 7,
+    "title": "01 · 写下冒险日记",
+    "concept": "with 与文本文件",
+    "story": "小伙伴希望把今天发生的事写下来。",
+    "goal": "用 with open(...,encoding=\"utf-8\") 将“今天认识了小芽”写入 diary.txt，再读取到 diary 并输出。",
+    "knowledge": "with 会在代码块结束时关闭文件，即使发生异常也会收尾。w 写入并覆盖，r 读取。网页使用临时虚拟文件，每次运行重建；本地实战才会保存到你的电脑。",
+    "starter": "# 用 with 写入 diary.txt，再用 with 读回来\n",
+    "solution": "with open(\"diary.txt\",\"w\",encoding=\"utf-8\") as file:\n    file.write(\"今天认识了小芽\")\nwith open(\"diary.txt\",\"r\",encoding=\"utf-8\") as file:\n    diary = file.read()\nprint(diary)\n",
+    "hints": [
+      "先明确这关要练习：with 与文本文件。可以从下面的开头继续写，变量名和目标保持一致：\nwith open(\"diary.txt\",\"w\",encoding=\"utf-8\") as file:\n    file.write(\"今天认识了小芽\")\n\n再补上剩余处理和输出，先验证一个正常情况。",
+      "with open(\"diary.txt\",\"w\",encoding=\"utf-8\") as file:\n    file.write(\"今天认识了小芽\")\nwith open(\"diary.txt\",\"r\",encoding=\"utf-8\") as file:\n    diary = file.read()\nprint(diary)"
+    ],
+    "celebration": "第一篇日记落在纸上，今天的小小相遇有了文字纪念。",
+    "challenge": "写入两行日记；在本地用 a 模式追加，再比较 w 与 a 的区别。",
+    "assessment": {
+      "variables": [
+        "diary"
+      ],
+      "nodes": [
+        "With"
+      ],
+      "calls": [
+        "open"
+      ],
+      "functions": {},
+      "objects": []
+    },
+    "lab": "files"
+  },
+  {
+    "id": "json_save",
+    "chapter": 7,
+    "title": "02 · 给伙伴做存档",
+    "concept": "JSON 序列化",
+    "story": "日记能保存文字，结构化状态需要更适合的格式。",
+    "goal": "创建 pet={\"name\":\"小芽\",\"energy\":60}，用 json.dump 写入 pet.json，再用 json.load 读回 restored，输出 restored。",
+    "knowledge": "import json 导入标准库。JSON 适合保存字符串、数字、列表和字典；ensure_ascii=False 让中文更易读。不要把 Python 对象的显示文字当作通用存档格式。",
+    "starter": "import json\npet = {\"name\":\"小芽\",\"energy\":60}\n# 写入 pet.json，再读取为 restored\n",
+    "solution": "import json\npet = {\"name\":\"小芽\",\"energy\":60}\nwith open(\"pet.json\",\"w\",encoding=\"utf-8\") as file:\n    json.dump(pet,file,ensure_ascii=False)\nwith open(\"pet.json\",\"r\",encoding=\"utf-8\") as file:\n    restored = json.load(file)\nprint(restored)\n",
+    "hints": [
+      "先明确这关要练习：JSON 序列化。可以从下面的开头继续写，变量名和目标保持一致：\nimport json\npet = {\"name\":\"小芽\",\"energy\":60}\n\n再补上剩余处理和输出，先验证一个正常情况。",
+      "import json\npet = {\"name\":\"小芽\",\"energy\":60}\nwith open(\"pet.json\",\"w\",encoding=\"utf-8\") as file:\n    json.dump(pet,file,ensure_ascii=False)\nwith open(\"pet.json\",\"r\",encoding=\"utf-8\") as file:\n    restored = json.load(file)\nprint(restored)"
+    ],
+    "celebration": "名字和体力一起装进存档，小伙伴的记忆有了结构。",
+    "challenge": "在字典中增加 mood，确认读回后仍存在；观察 ensure_ascii 的两种输出。",
+    "assessment": {
+      "variables": [
+        "restored"
+      ],
+      "nodes": [
+        "With"
+      ],
+      "calls": [
+        "dump",
+        "load"
+      ],
+      "functions": {},
+      "objects": []
+    },
+    "lab": "files"
+  },
+  {
+    "id": "bad_number",
+    "chapter": 7,
+    "title": "03 · 温柔地处理输错",
+    "concept": "try / except",
+    "story": "伙伴把“三”写进数量栏，这次程序要自己处理。",
+    "goal": "读取一个回答。尝试用 int 转为 count，发生 ValueError 时令 count=0，最后输出 count。",
+    "knowledge": "try 里放可能失败的操作，except ValueError 处理指定错误。尽量捕获明确类型，避免把真正的程序问题全部吞掉。输入正常时不会执行 except。",
+    "starter": "answer = input(\"数量？\")\n# 尝试转换，失败时设为 0\n",
+    "solution": "answer = input(\"数量？\")\ntry:\n    count = int(answer)\nexcept ValueError:\n    count = 0\nprint(count)\n",
+    "hints": [
+      "先明确这关要练习：try / except。可以从下面的开头继续写，变量名和目标保持一致：\nanswer = input(\"数量？\")\ntry:\n\n再补上剩余处理和输出，先验证一个正常情况。",
+      "answer = input(\"数量？\")\ntry:\n    count = int(answer)\nexcept ValueError:\n    count = 0\nprint(count)"
+    ],
+    "celebration": "遇到写错的数字，伙伴不再慌张，而是温柔地采用默认值。",
+    "challenge": "测试“三”、空文字、8、-2；转换成功不代表数据一定合理，尝试加入范围检查。",
+    "assessment": {
+      "variables": [
+        "count"
+      ],
+      "nodes": [
+        "Try"
+      ],
+      "calls": [],
+      "functions": {},
+      "objects": []
+    },
+    "inputs": [
+      {
+        "label": "数量（也可输入三）",
+        "value": "三"
+      }
+    ],
+    "variants": [
+      [
+        "8"
+      ],
+      [
+        "0"
+      ],
+      [
+        "abc"
+      ]
+    ]
+  },
+  {
+    "id": "missing_save",
+    "chapter": 7,
+    "title": "04 · 没有存档也能出发",
+    "concept": "文件异常与默认值",
+    "story": "第一次来到森林时，还没有 old_pet.json。",
+    "goal": "尝试读取 old_pet.json 并 json.load；遇到 FileNotFoundError 时，restored 使用 {\"name\":\"新伙伴\",\"energy\":50}，输出 restored。",
+    "knowledge": "文件不存在与文件内容损坏是两种问题。本关只处理 FileNotFoundError；损坏 JSON 会产生 JSONDecodeError，可以留作扩展。默认值让首次启动也有合理状态。",
+    "starter": "import json\n# 尝试读取不存在的 old_pet.json，处理首次启动\n",
+    "solution": "import json\ntry:\n    with open(\"old_pet.json\",encoding=\"utf-8\") as file:\n        restored = json.load(file)\nexcept FileNotFoundError:\n    restored = {\"name\":\"新伙伴\",\"energy\":50}\nprint(restored)\n",
+    "hints": [
+      "先明确这关要练习：文件异常与默认值。可以从下面的开头继续写，变量名和目标保持一致：\nimport json\ntry:\n\n再补上剩余处理和输出，先验证一个正常情况。",
+      "import json\ntry:\n    with open(\"old_pet.json\",encoding=\"utf-8\") as file:\n        restored = json.load(file)\nexcept FileNotFoundError:\n    restored = {\"name\":\"新伙伴\",\"energy\":50}\nprint(restored)"
+    ],
+    "celebration": "没有旧记忆也没关系，一个新的森林伙伴已经准备好相遇。",
+    "challenge": "主动创建 old_pet.json 再运行；随后写入损坏的 JSON，观察另一种异常。",
+    "assessment": {
+      "variables": [
+        "restored"
+      ],
+      "nodes": [
+        "Try",
+        "With"
+      ],
+      "calls": [],
+      "functions": {},
+      "objects": []
+    },
+    "lab": "files"
+  },
+  {
+    "id": "trail_stream",
+    "chapter": 7,
+    "title": "05 · 一条条读取旅途记录",
+    "concept": "生成器与惰性处理",
+    "story": "旅行记录越来越长，不必一次装进列表。",
+    "goal": "定义 steps(limit)，用 for 和 yield 依次产生 0 到 limit-1。将 sum(steps(5)) 保存为 total_steps 并输出。",
+    "knowledge": "包含 yield 的函数返回生成器，迭代时才逐条计算。与 return 不同，yield 后暂停，下一次迭代从原位置继续。生成器通常只能消费一次，适合处理逐条到来的记录。",
+    "starter": "def steps(limit):\n    # 使用 yield\n    pass\n\ntotal_steps = sum(steps(5))\nprint(total_steps)\n",
+    "solution": "def steps(limit):\n    for number in range(limit):\n        yield number\n\ntotal_steps = sum(steps(5))\nprint(total_steps)\n",
+    "hints": [
+      "先明确这关要练习：生成器与惰性处理。可以从下面的开头继续写，变量名和目标保持一致：\ndef steps(limit):\n    for number in range(limit):\n\n再补上剩余处理和输出，先验证一个正常情况。",
+      "def steps(limit):\n    for number in range(limit):\n        yield number\n\ntotal_steps = sum(steps(5))\nprint(total_steps)"
+    ],
+    "celebration": "路程记录一条条流过，小伙伴不用一次背起整本日记。",
+    "challenge": "对同一个生成器连续调用两次 list；重新创建生成器后，再观察结果。",
+    "assessment": {
+      "variables": [
+        "total_steps"
+      ],
+      "nodes": [
+        "FunctionDef",
+        "Yield"
+      ],
+      "calls": [],
+      "functions": {
+        "steps": [
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            4
+          ],
+          [
+            7
+          ]
+        ]
+      },
+      "objects": []
+    }
+  },
+  {
+    "id": "tool_module",
+    "chapter": 8,
+    "title": "01 · 伙伴工具盒",
+    "concept": "模块与 import",
+    "story": "把通用技能放进工具盒，下次可以直接拿出来。",
+    "goal": "从配套 pet_tools.py 导入 clamp，调用 clamp(120) 存为 energy，输出 energy。",
+    "knowledge": "一个 .py 文件就是一个模块。from pet_tools import clamp 导入指定函数。打开下方配套文件查看实现；本关编辑主程序，本地实验可以继续修改工具模块。",
+    "starter": "# 从 pet_tools 导入 clamp\n# 计算 energy = clamp(120)\n",
+    "solution": "from pet_tools import clamp\nenergy = clamp(120)\nprint(energy)\n",
+    "hints": [
+      "先明确这关要练习：模块与 import。可以从下面的开头继续写，变量名和目标保持一致：\nfrom pet_tools import clamp\nenergy = clamp(120)\n\n再补上剩余处理和输出，先验证一个正常情况。",
+      "from pet_tools import clamp\nenergy = clamp(120)\nprint(energy)"
+    ],
+    "celebration": "工具盒打开了，熟悉的小技能可以在新的程序里继续使用。",
+    "challenge": "在本地给工具模块增加 feed，再由 main.py 导入；解释为什么文件名要避免叫 json.py。",
+    "assessment": {
+      "variables": [
+        "energy"
+      ],
+      "nodes": [
+        "ImportFrom"
+      ],
+      "calls": [],
+      "functions": {},
+      "objects": []
+    },
+    "files": {
+      "pet_tools.py": "def clamp(value):\n    return max(0,min(100,value))\n"
+    },
+    "lab": "modules"
+  },
+  {
+    "id": "pet_class",
+    "chapter": 8,
+    "title": "02 · 第一种宠物",
+    "concept": "类、实例与初始化",
+    "story": "同一份宠物蓝图可以创建不同伙伴。",
+    "goal": "定义 Pet，__init__(self,name) 保存 self.name；say() 返回“我是名字”。创建 Pet(\"小芽\")，把 say() 保存 message 并输出。",
+    "knowledge": "类描述一类对象，实例保存各自状态。self 指当前实例，__init__ 在创建时运行。先让一个类只承担清楚的职责，避免为了使用类而引入复杂层级。",
+    "starter": "class Pet:\n    # 实现 __init__ 和 say\n    pass\n\n# 创建伙伴并得到 message\n",
+    "solution": "class Pet:\n    def __init__(self,name):\n        self.name = name\n    def say(self):\n        return f\"我是{self.name}\"\n\npet = Pet(\"小芽\")\nmessage = pet.say()\nprint(message)\n",
+    "hints": [
+      "先明确这关要练习：类、实例与初始化。可以从下面的开头继续写，变量名和目标保持一致：\nclass Pet:\n    def __init__(self,name):\n\n再补上剩余处理和输出，先验证一个正常情况。",
+      "class Pet:\n    def __init__(self,name):\n        self.name = name\n    def say(self):\n        return f\"我是{self.name}\"\n\npet = Pet(\"小芽\")\nmessage = pet.say()\nprint(message)"
+    ],
+    "celebration": "蓝图变成了有名字的伙伴，第二只宠物也可以有自己的故事。",
+    "challenge": "创建两个不同名字的实例，分别调用 say；修改一个名字，观察另一个是否变化。",
+    "assessment": {
+      "variables": [
+        "message"
+      ],
+      "nodes": [
+        "ClassDef"
+      ],
+      "calls": [],
+      "functions": {},
+      "objects": [
+        {
+          "class_name": "Pet",
+          "args": [
+            "小叶"
+          ],
+          "methods": [
+            [
+              "say",
+              []
+            ]
+          ],
+          "attributes": [
+            "name"
+          ]
+        }
+      ]
+    },
+    "lab": "modules"
+  },
+  {
+    "id": "pet_method",
+    "chapter": 8,
+    "title": "03 · 会休息的伙伴",
+    "concept": "对象状态与方法",
+    "story": "宠物不只保存资料，还可以执行改变状态的行动。",
+    "goal": "定义 Pet(energy)，rest(amount) 将 self.energy 增加 amount、最多 100，并返回体力。创建 Pet(95)，休息 10 后把结果存为 energy 并输出。",
+    "knowledge": "方法是属于对象的函数。对象状态会随方法调用变化；两个不同实例不应共享同一个可变状态。返回新值可以让调用者直接展示结果。",
+    "starter": "class Pet:\n    pass\n\n# 创建实例，调用 rest，输出 energy\n",
+    "solution": "class Pet:\n    def __init__(self,energy):\n        self.energy = energy\n    def rest(self,amount):\n        self.energy = min(100,self.energy+amount)\n        return self.energy\n\npet = Pet(95)\nenergy = pet.rest(10)\nprint(energy)\n",
+    "hints": [
+      "先明确这关要练习：对象状态与方法。可以从下面的开头继续写，变量名和目标保持一致：\nclass Pet:\n    def __init__(self,energy):\n\n再补上剩余处理和输出，先验证一个正常情况。",
+      "class Pet:\n    def __init__(self,energy):\n        self.energy = energy\n    def rest(self,amount):\n        self.energy = min(100,self.energy+amount)\n        return self.energy\n\npet = Pet(95)\nenergy = pet.rest(10)\nprint(energy)"
+    ],
+    "celebration": "休息成为伙伴自己的行动，每次恢复都记在它的状态里。",
+    "challenge": "连续休息两次；再创建第二个实例，确认它没有跟着恢复体力。",
+    "assessment": {
+      "variables": [
+        "energy"
+      ],
+      "nodes": [
+        "ClassDef"
+      ],
+      "calls": [],
+      "functions": {},
+      "objects": [
+        {
+          "class_name": "Pet",
+          "args": [
+            0
+          ],
+          "methods": [
+            [
+              "rest",
+              [
+                20
+              ]
+            ],
+            [
+              "rest",
+              [
+                90
+              ]
+            ]
+          ],
+          "attributes": [
+            "energy"
+          ]
+        }
+      ]
+    },
+    "lab": "modules"
+  },
+  {
+    "id": "composition",
+    "chapter": 8,
+    "title": "04 · 伙伴自己的背包",
+    "concept": "组合与实例隔离",
+    "story": "每只宠物都应该有自己的背包。",
+    "goal": "定义 Backpack，初始化 self.items=[]，add(item) 加入物品；Pet(name) 初始化 self.bag=Backpack()。创建小芽并放入“地图”，将 pet.bag.items 复制为 items 并输出。",
+    "knowledge": "组合是让一个对象持有另一个对象。列表要在 __init__ 中创建，避免把可变列表放在类属性或默认参数里导致实例共享。测试两只宠物，给一只加物品，另一只不应变化。",
+    "starter": "class Backpack:\n    pass\n\nclass Pet:\n    pass\n\n# 为小芽的背包加入地图，输出 items\n",
+    "solution": "class Backpack:\n    def __init__(self):\n        self.items = []\n    def add(self,item):\n        self.items.append(item)\n\nclass Pet:\n    def __init__(self,name):\n        self.name = name\n        self.bag = Backpack()\n\npet = Pet(\"小芽\")\npet.bag.add(\"地图\")\nitems = list(pet.bag.items)\nprint(items)\n",
+    "hints": [
+      "先明确这关要练习：组合与实例隔离。可以从下面的开头继续写，变量名和目标保持一致：\nclass Backpack:\n    def __init__(self):\n\n再补上剩余处理和输出，先验证一个正常情况。",
+      "class Backpack:\n    def __init__(self):\n        self.items = []\n    def add(self,item):\n        self.items.append(item)\n\nclass Pet:\n    def __init__(self,name):\n        self.name = name\n        self.bag = Backpack()\n\npet = Pet(\"小芽\")\npet.bag.add(\"地图\")\nitems = list(pet.bag.items)\nprint(items)"
+    ],
+    "celebration": "每只伙伴都有了自己的背包，东西不会莫名出现在别人身上。",
+    "challenge": "创建两只 Pet，只给第一只加入地图，确认第二只背包仍为空。",
+    "assessment": {
+      "variables": [
+        "items"
+      ],
+      "nodes": [
+        "ClassDef"
+      ],
+      "calls": [],
+      "functions": {},
+      "objects": [
+        {
+          "class_name": "Backpack",
+          "args": [],
+          "methods": [
+            [
+              "add",
+              [
+                "药水"
+              ]
+            ],
+            [
+              "add",
+              [
+                "地图"
+              ]
+            ]
+          ],
+          "attributes": [
+            "items"
+          ]
+        }
+      ]
+    },
+    "lab": "modules"
+  },
+  {
+    "id": "typed_pet",
+    "chapter": 8,
+    "title": "05 · 一份清楚的状态契约",
+    "concept": "dataclass 与类型标注",
+    "story": "越来越多的状态需要统一组织，让代码更容易读懂。",
+    "goal": "使用 @dataclass 定义 PetState，字段 name:str、energy:int=50。创建 PetState(\"小芽\")，用 asdict 转为 snapshot 并输出。",
+    "knowledge": "dataclass 可以生成常见的数据初始化逻辑。类型标注帮助阅读和工具检查，但 Python 默认不会在运行时强制类型；外部输入仍要验证。asdict 将数据类实例转换为字典。",
+    "starter": "from dataclasses import dataclass, asdict\n# 定义 PetState，创建实例并输出 snapshot\n",
+    "solution": "from dataclasses import dataclass, asdict\n@dataclass\nclass PetState:\n    name: str\n    energy: int = 50\n\nsnapshot = asdict(PetState(\"小芽\"))\nprint(snapshot)\n",
+    "hints": [
+      "先明确这关要练习：dataclass 与类型标注。可以从下面的开头继续写，变量名和目标保持一致：\nfrom dataclasses import dataclass, asdict\n@dataclass\n\n再补上剩余处理和输出，先验证一个正常情况。",
+      "from dataclasses import dataclass, asdict\n@dataclass\nclass PetState:\n    name: str\n    energy: int = 50\n\nsnapshot = asdict(PetState(\"小芽\"))\nprint(snapshot)"
+    ],
+    "celebration": "一份清楚的状态契约，让伙伴的资料更容易被你和别人理解。",
+    "challenge": "增加 mood 默认字段；故意传入文字 energy，观察类型标注是否会自动阻止它。",
+    "assessment": {
+      "variables": [
+        "snapshot"
+      ],
+      "nodes": [
+        "ClassDef"
+      ],
+      "calls": [],
+      "functions": {},
+      "objects": [
+        {
+          "class_name": "PetState",
+          "args": [
+            "小叶"
+          ],
+          "methods": [],
+          "attributes": [
+            "name",
+            "energy"
+          ]
+        }
+      ]
+    },
+    "lab": "modules"
+  },
+  {
+    "id": "environment",
+    "chapter": 9,
+    "title": "01 · 我的第一份项目配置",
+    "concept": "pathlib 与环境边界",
+    "story": "你准备把伙伴从网页带到自己的电脑。",
+    "goal": "用 pathlib.Path 构造 Path(\"practice\") / \"petworld\"，将 as_posix() 结果保存为 project_path 并输出；然后按本地实验手册启动项目。",
+    "knowledge": "浏览器 Python 与 Conda 环境是独立的。Path 用来组合跨平台路径，不必自己拼接反斜杠。网页这一步只验证路径处理，本地启动需要在手册中实际完成。",
+    "starter": "from pathlib import Path\n# 组合路径并生成 project_path\n",
+    "solution": "from pathlib import Path\nproject_path = (Path(\"practice\") / \"petworld\").as_posix()\nprint(project_path)\n",
+    "hints": [
+      "先明确这关要练习：pathlib 与环境边界。可以从下面的开头继续写，变量名和目标保持一致：\nfrom pathlib import Path\nproject_path = (Path(\"practice\") / \"petworld\").as_posix()\n\n再补上剩余处理和输出，先验证一个正常情况。",
+      "from pathlib import Path\nproject_path = (Path(\"practice\") / \"petworld\").as_posix()\nprint(project_path)"
+    ],
+    "celebration": "本地项目的入口找到了，伙伴向电脑里的新家迈出第一步。",
+    "challenge": "按手册确认 python --version；列出网页 Python 与本机 Python 各自负责的事情。",
+    "assessment": {
+      "variables": [
+        "project_path"
+      ],
+      "nodes": [
+        "ImportFrom"
+      ],
+      "calls": [
+        "Path",
+        "as_posix"
+      ],
+      "functions": {},
+      "objects": []
+    },
+    "lab": "environment"
+  },
+  {
+    "id": "cli",
+    "chapter": 9,
+    "title": "02 · 用命令指挥伙伴",
+    "concept": "argparse 命令行参数",
+    "story": "你希望从终端告诉伙伴要做什么。",
+    "goal": "用 argparse.ArgumentParser 添加 --name 参数，默认“小芽”。调用 parse_args([\"--name\",\"小叶\"])，把 args.name 保存为 selected_name 并输出。",
+    "knowledge": "命令行参数让程序可以被人和脚本重复调用。本关传入参数列表，避免读取浏览器内部参数；本地脚本通常调用 parse_args() 读取真实终端参数。--help 可以展示使用说明。",
+    "starter": "import argparse\n# 添加 --name 参数并解析示例列表\n",
+    "solution": "import argparse\nparser = argparse.ArgumentParser()\nparser.add_argument(\"--name\",default=\"小芽\")\nargs = parser.parse_args([\"--name\",\"小叶\"])\nselected_name = args.name\nprint(selected_name)\n",
+    "hints": [
+      "先明确这关要练习：argparse 命令行参数。可以从下面的开头继续写，变量名和目标保持一致：\nimport argparse\nparser = argparse.ArgumentParser()\n\n再补上剩余处理和输出，先验证一个正常情况。",
+      "import argparse\nparser = argparse.ArgumentParser()\nparser.add_argument(\"--name\",default=\"小芽\")\nargs = parser.parse_args([\"--name\",\"小叶\"])\nselected_name = args.name\nprint(selected_name)"
+    ],
+    "celebration": "终端也能听懂伙伴的名字，一条命令就能安排新的行动。",
+    "challenge": "在本地给 CLI 增加只读命令；运行 --help，检查帮助是否清楚。",
+    "assessment": {
+      "variables": [
+        "selected_name"
+      ],
+      "nodes": [],
+      "calls": [
+        "ArgumentParser",
+        "add_argument",
+        "parse_args"
+      ],
+      "functions": {},
+      "objects": []
+    },
+    "lab": "cli"
+  },
+  {
+    "id": "unit_tests",
+    "chapter": 9,
+    "title": "03 · 证明喂食规则可靠",
+    "concept": "unittest 与边界测试",
+    "story": "你想确认新改动不会让饥饿值变成负数。",
+    "goal": "定义 feed(hunger)=max(0,hunger-20)。定义 TestFeed(unittest.TestCase)，测试 feed(10)==0、feed(65)==45；运行测试得到 result，并将 wasSuccessful() 保存 tests_ok，输出 tests_ok。",
+    "knowledge": "测试要覆盖正常值与边界值。使用 TextTestRunner(stream=io.StringIO()) 可以收集报告；本地用 python -m unittest discover 执行测试。通过测试提供证据，但不代表所有情况都被覆盖。",
+    "starter": "import unittest\nimport io\n# 定义 feed 和 TestFeed，再运行测试并输出 tests_ok\n",
+    "solution": "import unittest\nimport io\ndef feed(hunger):\n    return max(0,hunger-20)\nclass TestFeed(unittest.TestCase):\n    def test_feed(self):\n        self.assertEqual(feed(10),0)\n        self.assertEqual(feed(65),45)\nsuite = unittest.defaultTestLoader.loadTestsFromTestCase(TestFeed)\nresult = unittest.TextTestRunner(stream=io.StringIO()).run(suite)\ntests_ok = result.wasSuccessful()\nprint(tests_ok)\n",
+    "hints": [
+      "先明确这关要练习：unittest 与边界测试。可以从下面的开头继续写，变量名和目标保持一致：\nimport unittest\nimport io\n\n再补上剩余处理和输出，先验证一个正常情况。",
+      "import unittest\nimport io\ndef feed(hunger):\n    return max(0,hunger-20)\nclass TestFeed(unittest.TestCase):\n    def test_feed(self):\n        self.assertEqual(feed(10),0)\n        self.assertEqual(feed(65),45)\nsuite = unittest.defaultTestLoader.loadTestsFromTestCase(TestFeed)\nresult = unittest.TextTestRunner(stream=io.StringIO()).run(suite)\ntests_ok = result.wasSuccessful()\nprint(tests_ok)"
+    ],
+    "celebration": "规则得到了边界测试的证明，小伙伴放心把喂食交给你。",
+    "challenge": "故意移除 max 的保护，让测试先失败；再新增饥饿为 0 的测试并修复。",
+    "assessment": {
+      "variables": [
+        "tests_ok"
+      ],
+      "nodes": [
+        "ClassDef"
+      ],
+      "calls": [
+        "assertEqual",
+        "run"
+      ],
+      "functions": {
+        "feed": [
+          [
+            0
+          ],
+          [
+            10
+          ],
+          [
+            65
+          ]
+        ]
+      },
+      "objects": []
+    },
+    "lab": "tests"
+  },
+  {
+    "id": "logging",
+    "chapter": 9,
+    "title": "04 · 给程序留下线索",
+    "concept": "logging 与调试",
+    "story": "当程序变大，光凭猜测很难定位出错位置。",
+    "goal": "创建 StringIO 和 logging.StreamHandler，将消息级别设为 INFO。用独立 logger 输出“伙伴已准备好”，取日志保存 log_text 并输出。",
+    "knowledge": "日志记录程序发生了什么，调试器和 traceback 帮助定位为什么。给自己的 logger 配置 handler，避免依赖全局设置。日志中不要记录账号密码等敏感值。",
+    "starter": "import logging\nimport io\n# 创建 logger 和输出缓冲，记录一条 INFO 消息\n",
+    "solution": "import logging\nimport io\nstream = io.StringIO()\nlogger = logging.getLogger(\"pet.lesson\")\nlogger.handlers.clear()\nlogger.addHandler(logging.StreamHandler(stream))\nlogger.setLevel(logging.INFO)\nlogger.propagate = False\nlogger.info(\"伙伴已准备好\")\nlog_text = stream.getvalue()\nprint(log_text)\n",
+    "hints": [
+      "先明确这关要练习：logging 与调试。可以从下面的开头继续写，变量名和目标保持一致：\nimport logging\nimport io\n\n再补上剩余处理和输出，先验证一个正常情况。",
+      "import logging\nimport io\nstream = io.StringIO()\nlogger = logging.getLogger(\"pet.lesson\")\nlogger.handlers.clear()\nlogger.addHandler(logging.StreamHandler(stream))\nlogger.setLevel(logging.INFO)\nlogger.propagate = False\nlogger.info(\"伙伴已准备好\")\nlog_text = stream.getvalue()\nprint(log_text)"
+    ],
+    "celebration": "线索留在日志里，下次迷路时你能知道程序走到了哪里。",
+    "challenge": "分别输出 DEBUG 和 WARNING，调整 logger 级别，观察哪些消息会出现。",
+    "assessment": {
+      "variables": [
+        "log_text"
+      ],
+      "nodes": [],
+      "calls": [
+        "getLogger",
+        "info"
+      ],
+      "functions": {},
+      "objects": []
+    },
+    "lab": "debug"
+  },
+  {
+    "id": "release_plan",
+    "chapter": 9,
+    "title": "05 · 第一次本地交付",
+    "concept": "工程验收与版本控制",
+    "story": "伙伴准备搬进本地项目，先整理交付清单。",
+    "goal": "实现 validate_pet(data)：name 是非空字符串且 energy 是 0～100 的整数时返回 True，否则 False。验证示例状态为 ready 并输出，再按手册完成测试、Git 和启动检查。",
+    "knowledge": "真实项目要验证输入、提供启动说明并记录版本。本关实现可执行的校验规则；浏览器通过不等于本地交付完成，手册中的本地检查需要你亲自执行并记录。bool 在 Python 中是 int 的子类，检查整数可用 type(value) is int。",
+    "starter": "def validate_pet(data):\n    pass\n\nready = validate_pet({\"name\":\"小芽\",\"energy\":50})\nprint(ready)\n",
+    "solution": "def validate_pet(data):\n    return (isinstance(data,dict) and isinstance(data.get(\"name\"),str)\n            and bool(data[\"name\"].strip()) and type(data.get(\"energy\")) is int\n            and 0 <= data[\"energy\"] <= 100)\n\nready = validate_pet({\"name\":\"小芽\",\"energy\":50})\nprint(ready)\n",
+    "hints": [
+      "先明确这关要练习：工程验收与版本控制。可以从下面的开头继续写，变量名和目标保持一致：\ndef validate_pet(data):\n    return (isinstance(data,dict) and isinstance(data.get(\"name\"),str)\n\n再补上剩余处理和输出，先验证一个正常情况。",
+      "def validate_pet(data):\n    return (isinstance(data,dict) and isinstance(data.get(\"name\"),str)\n            and bool(data[\"name\"].strip()) and type(data.get(\"energy\")) is int\n            and 0 <= data[\"energy\"] <= 100)\n\nready = validate_pet({\"name\":\"小芽\",\"energy\":50})\nprint(ready)"
+    ],
+    "celebration": "本地交付清单准备好了，接下来让另一个人按说明试一遍。",
+    "challenge": "加入名字长度限制并新增测试；检查 git diff，解释每个改动。",
+    "assessment": {
+      "variables": [
+        "ready"
+      ],
+      "nodes": [
+        "FunctionDef"
+      ],
+      "calls": [],
+      "functions": {
+        "validate_pet": [
+          [
+            {
+              "name": "小叶",
+              "energy": 0
+            }
+          ],
+          [
+            {
+              "name": "",
+              "energy": 50
+            }
+          ],
+          [
+            {
+              "name": "小芽",
+              "energy": true
+            }
+          ],
+          [
+            {
+              "name": "小芽",
+              "energy": 101
+            }
+          ],
+          [
+            null
+          ]
+        ]
+      },
+      "objects": []
+    },
+    "lab": "release"
+  },
+  {
+    "id": "http_contract",
+    "chapter": 10,
+    "title": "01 · 小镇的通信约定",
+    "concept": "HTTP 与 JSON 契约",
+    "story": "网页和 Python 服务需要用约定的消息交流。",
+    "goal": "读取配套 request.json，取出 body.action 保存 action，并将 {\"action\":action,\"ok\":True} 编码为 response_text，再 json.loads 回 response 并输出。",
+    "knowledge": "HTTP 请求包含方法、路径和内容。JSON 是常用消息格式。本关从示例文件认识契约，不会真的发送网络请求；本地实验会用浏览器访问真实 API。",
+    "starter": "import json\n# 读取 request.json，提取 action，编码并解码响应\n",
+    "solution": "import json\nwith open(\"request.json\",encoding=\"utf-8\") as file:\n    request = json.load(file)\naction = request[\"body\"][\"action\"]\nresponse_text = json.dumps({\"action\":action,\"ok\":True})\nresponse = json.loads(response_text)\nprint(response)\n",
+    "hints": [
+      "先明确这关要练习：HTTP 与 JSON 契约。可以从下面的开头继续写，变量名和目标保持一致：\nimport json\nwith open(\"request.json\",encoding=\"utf-8\") as file:\n\n再补上剩余处理和输出，先验证一个正常情况。",
+      "import json\nwith open(\"request.json\",encoding=\"utf-8\") as file:\n    request = json.load(file)\naction = request[\"body\"][\"action\"]\nresponse_text = json.dumps({\"action\":action,\"ok\":True})\nresponse = json.loads(response_text)\nprint(response)"
+    ],
+    "celebration": "请求和响应有了共同语言，网页与小镇终于可以对话。",
+    "challenge": "在配套文件中增加错误 action 的设想；说明应返回什么状态与错误信息。",
+    "assessment": {
+      "variables": [
+        "action",
+        "response"
+      ],
+      "nodes": [],
+      "calls": [
+        "loads",
+        "dumps"
+      ],
+      "functions": {},
+      "objects": []
+    },
+    "files": {
+      "request.json": "{\"method\":\"POST\",\"path\":\"/api/actions\",\"body\":{\"action\":\"feed\"}}"
+    },
+    "lab": "api"
+  },
+  {
+    "id": "sqlite_home",
+    "chapter": 10,
+    "title": "02 · 伙伴的数据库小屋",
+    "concept": "SQLite 建表、写入与查询",
+    "story": "存档从一个文件升级为可以查询的数据表。",
+    "goal": "用 sqlite3 创建 :memory: 数据库和 pets(name TEXT,energy INTEGER) 表，插入“小芽”、50，查询成 tuple 保存 row 并输出。",
+    "knowledge": "SQLite 是 Python 标准库支持的嵌入式数据库。:memory: 只在本次连接内存在；本地实战改用文件路径后才能跨启动保存。execute 执行 SQL，fetchone 取一条记录，使用后关闭连接。",
+    "starter": "import sqlite3\n# 连接内存数据库，建表、插入、查询 row\n",
+    "solution": "import sqlite3\nconnection = sqlite3.connect(\":memory:\")\nconnection.execute(\"CREATE TABLE pets(name TEXT, energy INTEGER)\")\nconnection.execute(\"INSERT INTO pets VALUES (?, ?)\",(\"小芽\",50))\nrow = connection.execute(\"SELECT name, energy FROM pets\").fetchone()\nconnection.close()\nprint(row)\n",
+    "hints": [
+      "先明确这关要练习：SQLite 建表、写入与查询。可以从下面的开头继续写，变量名和目标保持一致：\nimport sqlite3\nconnection = sqlite3.connect(\":memory:\")\n\n再补上剩余处理和输出，先验证一个正常情况。",
+      "import sqlite3\nconnection = sqlite3.connect(\":memory:\")\nconnection.execute(\"CREATE TABLE pets(name TEXT, energy INTEGER)\")\nconnection.execute(\"INSERT INTO pets VALUES (?, ?)\",(\"小芽\",50))\nrow = connection.execute(\"SELECT name, energy FROM pets\").fetchone()\nconnection.close()\nprint(row)"
+    ],
+    "celebration": "伙伴住进了数据库小屋，资料可以被有条理地查询。",
+    "challenge": "增加第二条记录，用 WHERE 查询指定名字；比较 fetchone 和 fetchall。",
+    "assessment": {
+      "variables": [
+        "row"
+      ],
+      "nodes": [],
+      "calls": [
+        "connect",
+        "execute",
+        "fetchone"
+      ],
+      "functions": {},
+      "objects": []
+    },
+    "lab": "database"
+  },
+  {
+    "id": "sql_parameters",
+    "chapter": 10,
+    "title": "03 · 认真对待名字里的引号",
+    "concept": "SQL 参数化",
+    "story": "旅行者的名字里有一个英文单引号，不应该破坏查询。",
+    "goal": "读取 name；在 SQLite pets(name TEXT) 表中用 ? 占位符插入并查询，把查到的名字保存 found 并输出。",
+    "knowledge": "SQL 结构和用户数据需要分开传递。用 execute(\"... ?\",(name,))，而不是 f 字符串拼 SQL。只有一个元素的 tuple 也要保留逗号。试试 O'Leaf。",
+    "starter": "import sqlite3\nname = input(\"伙伴名字？\")\n# 用参数化 SQL 保存并查询为 found\n",
+    "solution": "import sqlite3\nname = input(\"伙伴名字？\")\nconnection = sqlite3.connect(\":memory:\")\nconnection.execute(\"CREATE TABLE pets(name TEXT)\")\nconnection.execute(\"INSERT INTO pets VALUES (?)\",(name,))\nfound = connection.execute(\"SELECT name FROM pets WHERE name = ?\",(name,)).fetchone()[0]\nconnection.close()\nprint(found)\n",
+    "hints": [
+      "先明确这关要练习：SQL 参数化。可以从下面的开头继续写，变量名和目标保持一致：\nimport sqlite3\nname = input(\"伙伴名字？\")\n\n再补上剩余处理和输出，先验证一个正常情况。",
+      "import sqlite3\nname = input(\"伙伴名字？\")\nconnection = sqlite3.connect(\":memory:\")\nconnection.execute(\"CREATE TABLE pets(name TEXT)\")\nconnection.execute(\"INSERT INTO pets VALUES (?)\",(name,))\nfound = connection.execute(\"SELECT name FROM pets WHERE name = ?\",(name,)).fetchone()[0]\nconnection.close()\nprint(found)"
+    ],
+    "celebration": "名字里的单引号被认真保存，小镇没有误解旅行者的意思。",
+    "challenge": "尝试包含空格、中文和单引号的名字；指出 SQL 占位符与参数 tuple 分别在哪里。",
+    "assessment": {
+      "variables": [
+        "found"
+      ],
+      "nodes": [],
+      "calls": [
+        "execute",
+        "fetchone"
+      ],
+      "functions": {},
+      "objects": []
+    },
+    "inputs": [
+      {
+        "label": "名字（可以包含英文单引号）",
+        "value": "O'Leaf"
+      }
+    ],
+    "variants": [
+      [
+        "小叶"
+      ],
+      [
+        "A'B"
+      ]
+    ],
+    "lab": "database"
+  },
+  {
+    "id": "api_validation",
+    "chapter": 10,
+    "title": "04 · 不接受奇怪的指令",
+    "concept": "API 输入验证",
+    "story": "小镇只支持喂食、玩耍和休息，其他请求要被明确拒绝。",
+    "goal": "实现 handle_action(action)：feed/play/rest 返回 {\"status\":200,\"action\":action}；其余返回 {\"status\":400,\"error\":\"未知行动\"}。调用示例保存 response 并输出。",
+    "knowledge": "API 应返回明确的成功或失败状态。输入验证放在执行副作用之前，避免先扣金币才发现指令无效。网页练习验证纯规则，本地服务器会把它转换成实际 HTTP 状态码。",
+    "starter": "def handle_action(action):\n    pass\n\nresponse = handle_action(\"feed\")\nprint(response)\n",
+    "solution": "def handle_action(action):\n    if action in (\"feed\",\"play\",\"rest\"):\n        return {\"status\":200,\"action\":action}\n    return {\"status\":400,\"error\":\"未知行动\"}\n\nresponse = handle_action(\"feed\")\nprint(response)\n",
+    "hints": [
+      "先明确这关要练习：API 输入验证。可以从下面的开头继续写，变量名和目标保持一致：\ndef handle_action(action):\n    if action in (\"feed\",\"play\",\"rest\"):\n\n再补上剩余处理和输出，先验证一个正常情况。",
+      "def handle_action(action):\n    if action in (\"feed\",\"play\",\"rest\"):\n        return {\"status\":200,\"action\":action}\n    return {\"status\":400,\"error\":\"未知行动\"}\n\nresponse = handle_action(\"feed\")\nprint(response)"
+    ],
+    "celebration": "小镇会明确回应支持的行动，也会礼貌拒绝未知指令。",
+    "challenge": "增加一个 heal 行动前，先写不支持它的测试，再同步修改规则与 API 契约。",
+    "assessment": {
+      "variables": [
+        "response"
+      ],
+      "nodes": [
+        "FunctionDef"
+      ],
+      "calls": [],
+      "functions": {
+        "handle_action": [
+          [
+            "feed"
+          ],
+          [
+            "play"
+          ],
+          [
+            "rest"
+          ],
+          [
+            "delete"
+          ],
+          [
+            null
+          ]
+        ]
+      },
+      "objects": []
+    },
+    "lab": "api"
+  },
+  {
+    "id": "graduation",
+    "chapter": 10,
+    "title": "05 · 把小镇交到别人手里",
+    "concept": "完整项目与部署检查",
+    "story": "你已经能把规则、数据和界面连在一起。最后检查一次真正的作品。",
+    "goal": "实现 health(config)：config 含 name 非空字符串、port 为 1～65535 的整数时返回 \"ready\"，否则 \"invalid\"。输出 status；下载毕业项目，完成本地运行、数据库持久化、测试和部署演练。",
+    "knowledge": "网页关卡只验证 health 规则，不能证明你已经部署了服务。毕业标准是另一个人按 README 能启动项目，喂食后重启数据仍保留，错误请求不会修改数据，并且测试通过。容器部署是可选实操，不要求现在注册云平台。",
+    "starter": "def health(config):\n    pass\n\nstatus = health({\"name\":\"萌芽小镇\",\"port\":8010})\nprint(status)\n",
+    "solution": "def health(config):\n    if (isinstance(config,dict) and isinstance(config.get(\"name\"),str)\n            and config[\"name\"].strip() and type(config.get(\"port\")) is int\n            and 1 <= config[\"port\"] <= 65535):\n        return \"ready\"\n    return \"invalid\"\n\nstatus = health({\"name\":\"萌芽小镇\",\"port\":8010})\nprint(status)\n",
+    "hints": [
+      "先明确这关要练习：完整项目与部署检查。可以从下面的开头继续写，变量名和目标保持一致：\ndef health(config):\n    if (isinstance(config,dict) and isinstance(config.get(\"name\"),str)\n\n再补上剩余处理和输出，先验证一个正常情况。",
+      "def health(config):\n    if (isinstance(config,dict) and isinstance(config.get(\"name\"),str)\n            and config[\"name\"].strip() and type(config.get(\"port\")) is int\n            and 1 <= config[\"port\"] <= 65535):\n        return \"ready\"\n    return \"invalid\"\n\nstatus = health({\"name\":\"萌芽小镇\",\"port\":8010})\nprint(status)"
+    ],
+    "celebration": "网页练习走到了终点。把参考小镇带到本地，完成属于你的第一次交付吧。",
+    "challenge": "按手册完成本地验收，请朋友独立启动；收集一条反馈，自己改规则、加测试并记录版本。",
+    "assessment": {
+      "variables": [
+        "status"
+      ],
+      "nodes": [
+        "FunctionDef"
+      ],
+      "calls": [],
+      "functions": {
+        "health": [
+          [
+            {
+              "name": "小镇",
+              "port": 8010
+            }
+          ],
+          [
+            {
+              "name": "",
+              "port": 8010
+            }
+          ],
+          [
+            {
+              "name": "小镇",
+              "port": 0
+            }
+          ],
+          [
+            {
+              "name": "小镇",
+              "port": true
+            }
+          ],
+          [
+            null
+          ]
+        ]
+      },
+      "objects": []
+    },
+    "lab": "deploy"
   }
 ]

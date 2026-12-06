@@ -13,3 +13,8 @@ envs/
 pet-lab-save*.json
 saves/
 *.log
+
+# Personal local-practice runtime data
+practice/data/
+*.sqlite3
+*.sqlite3-*

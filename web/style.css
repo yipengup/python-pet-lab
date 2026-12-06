@@ -326,9 +326,19 @@ textarea { min-height: 270px; }
 .scene[data-picnic="true"] .actor-shadow { background: repeating-linear-gradient(45deg,#dfac8977 0 8px,#f2dfae99 8px 16px); width: 145px; height: 28px; left: calc(49% - 72px); filter: none; border: 2px solid #e8cd9d; border-radius: 50%; }
 @media(max-width:720px) { .scene[data-picnic="true"] .actor-shadow { left: calc(45% - 63px); width: 126px; height: 25px; } }
 
-+.juice-cup { position: absolute; z-index: 4; left: calc(49% + 240px); bottom: 22px; width: 72px; text-align: center; }
-+.glass { position: relative; overflow: hidden; margin: auto; width: 39px; height: 52px; border: 3px solid #f5f4d2; border-top-width: 2px; border-radius: 3px 3px 12px 12px; background: #e0f0d94d; transform: perspective(100px) rotateX(-8deg); }
-+.juice-liquid { position: absolute; inset: auto 0 0; height: var(--fill,0%); background: linear-gradient(#efc35c,#dfa544); border-top: 3px solid #f8d77f; }
-+#juice-amount { display: block; margin-top: 4px; padding: 3px; font-size: 9px; background: #fff4d8d9; border-radius: 4px; color: #6f7853; }
-+@media(max-width:720px) { .juice-cup { left: 10px; bottom: 52px; width: 60px; } }
-+
+.juice-cup { position: absolute; z-index: 4; left: calc(49% + 240px); bottom: 22px; width: 72px; text-align: center; }
+.glass { position: relative; overflow: hidden; margin: auto; width: 39px; height: 52px; border: 3px solid #f5f4d2; border-top-width: 2px; border-radius: 3px 3px 12px 12px; background: #e0f0d94d; transform: perspective(100px) rotateX(-8deg); }
+.juice-liquid { position: absolute; inset: auto 0 0; height: var(--fill,0%); background: linear-gradient(#efc35c,#dfa544); border-top: 3px solid #f8d77f; }
+#juice-amount { display: block; margin-top: 4px; padding: 3px; font-size: 9px; background: #fff4d8d9; border-radius: 4px; color: #6f7853; }
+@media(max-width:720px) { .juice-cup { left: 10px; bottom: 52px; width: 60px; } }
+
+.lab-panel,.fixture-panel { padding: 14px 18px; border-bottom: 1px solid #dce3d3; background: #edf3e5; font-size: 14px; }
+.lab-panel p,.fixture-panel p { font-size: 13px; margin: 6px 0; }
+.lab-panel a { color: #315f47; text-underline-offset: 3px; }
+.fixture-panel h3 { margin: 0; font-size: 14px; }
+.fixture-panel pre { max-height: 220px; overflow: auto; background: #fffef8; padding: 12px; }
+.guide p { font-size: 14px; }
+.guide h3,.guide #hint,.chapter-picker select { font-size: 14px; }
+nav button { font-size: 14px; }
+
+.vitals { display: block; font-size: 12px; color: #647c54; }
