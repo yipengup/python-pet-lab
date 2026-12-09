@@ -2,6 +2,27 @@
 
 这是 Python 闯关实验室的毕业参考作品：使用 Python 标准库实现宠物养成、命令行、HTTP API、网页界面和 SQLite 存档。建议先完成网页练习，再通过修改项目巩固所学。
 
+## 第一次下载？从这里开始
+
+这是一份已经能运行的参考作品。先启动、体验，再自己改一条规则，不需要立即重写整个项目。
+
+**先解压 ZIP，从解压根目录打开 `practice/START_HERE.html`。** 这是随包提供的离线手册，包含完整操作步骤、文件示例、预期输出和失败时的排查方法。已经启动教学网站时，也可从网页中的“第一次实战从这里开始”进入同一套指引。
+
+推荐顺序：首次启动 → JSON 文件存档实验 → 修改一次喂食规则 → 其余实验。
+
+```text
+解压目录/
+├── README.md
+├── environment.yml
+└── practice/
+    ├── START_HERE.html
+    ├── examples/save_demo.py
+    ├── petworld/
+    └── tests/
+```
+
+终端要进入上面包含 `environment.yml` 的目录。Windows 打开 Miniconda / Anaconda Prompt，输入 `cd /d "你的解压目录"`；macOS / Linux 输入 `cd "你的解压目录"`。后续命令默认都从这里执行。JSON 小实验会单独说明何时进入 exercises 目录，以及怎样返回。
+
 ## 准备环境
 
 下载完整仓库，或在教学游戏中下载毕业项目 ZIP 并解压。打开终端，进入同时包含 `environment.yml` 和 `practice/` 的目录。
@@ -23,9 +44,11 @@ python -m practice.petworld show
 python -m practice.petworld serve
 ```
 
-打开 **http://127.0.0.1:8010**。可以喂食、玩耍和休息，页面会显示状态和最近的行动。
+终端应显示“打开 http://127.0.0.1:8010，按 Ctrl+C 停止”，一直等待是正常的，请保留该终端。打开 **http://127.0.0.1:8010**。可以喂食、玩耍和休息，页面会显示状态和最近的行动。
 
 按 **Ctrl+C** 停止，再运行 `serve`，状态仍会保留。默认数据库为 `practice/data/world.sqlite3`；重复执行 `init` 不会覆盖已有伙伴。教学游戏的浏览器存档与此数据库独立。
+
+`python -m practice.petworld` 表示运行包里的 `__main__.py`；`init` 是初始化子命令，`--name 小芽` 是名字参数，`show` 用来打印状态。首次初始化时通常能看到体力 50、饥饿 60、莓果 5；已有数据库则显示已有状态。
 
 也可以直接从命令行操作：
 
@@ -37,7 +60,11 @@ python -m practice.petworld act rest
 
 使用独立数据库时，将全局选项放在子命令之前，例如 `python -m practice.petworld --db practice/data/my-pet.sqlite3 init --name 小叶`。
 
-## 实战训练顺序
+## 第一次修改与实战顺序
+
+先按离线手册中的“亲手修改一次喂食规则”完成一个明确目标：新增测试，把喂食降低饥饿值从 20 改为 10，再确认测试从失败变成通过。不要只读源码而不知道该改什么。
+
+## 后续实战训练顺序
 
 | 步骤 | 阅读与修改 | 验证目标 |
 | --- | --- | --- |

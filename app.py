@@ -21,7 +21,7 @@ class Handler(SimpleHTTPRequestHandler):
                         archive.write(path,relative.as_posix())
                 archive.write(project/"environment.yml","environment.yml")
                 archive.write(project/"practice/README.md","README.md")
-                archive.writestr(".gitignore","__pycache__/\npractice/data/\n*.sqlite3\n")
+                archive.writestr(".gitignore","__pycache__/\npractice/data/\n*.sqlite3\nexercises/*.json\n")
                 archive.write(project/"practice/Dockerfile","practice/Dockerfile")
                 archive.writestr(".dockerignore","**/__pycache__/\npractice/data/\n")
             body = buffer.getvalue()

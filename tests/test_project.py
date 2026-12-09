@@ -12,6 +12,7 @@ import sys
 import tempfile
 import subprocess
 import zipfile
+from html.parser import HTMLParser
 from unittest.mock import patch
 from urllib.error import HTTPError
 from urllib.request import urlopen
@@ -155,11 +156,64 @@ class ServerTests(unittest.TestCase):
         self.assertIn("practice/petworld/__main__.py", names)
         self.assertIn("environment.yml", names)
         self.assertIn("README.md", names)
+        self.assertIn("practice/START_HERE.html", names)
+        self.assertIn("practice/examples/save_demo.py", names)
         self.assertFalse(any("/data/" in name or "__pycache__" in name or name.endswith(".sqlite3") for name in names))
         with tempfile.TemporaryDirectory() as directory:
             archive.extractall(directory)
             result = subprocess.run([sys.executable,"-B","-m","unittest","discover","-s","practice/tests"],cwd=directory,capture_output=True,text=True,timeout=30)
             self.assertEqual(result.returncode,0,result.stderr)
+            offline = (Path(directory)/"practice/START_HERE.html").read_text(encoding="utf-8")
+            class GuideParser(HTMLParser):
+                def __init__(self):
+                    super().__init__()
+                    self.ids, self.links, self.blocks, self.buffer = set(), [], [], None
+                def handle_starttag(self, tag, attrs):
+                    attrs = dict(attrs)
+                    if "id" in attrs: self.ids.add(attrs["id"])
+                    if tag == "a": self.links.append(attrs.get("href", ""))
+                    if tag == "pre": self.buffer = []
+                def handle_data(self, data):
+                    if self.buffer is not None: self.buffer.append(data)
+                def handle_endtag(self, tag):
+                    if tag == "pre" and self.buffer is not None:
+                        self.blocks.append("".join(self.buffer)); self.buffer = None
+            guide = GuideParser()
+            guide.feed(offline)
+            for href in guide.links:
+                if href.startswith("#"): self.assertIn(href[1:], guide.ids)
+            self.assertTrue({"start","files","first-change","database"} <= guide.ids)
+            exercises = Path(directory)/"exercises"
+            exercises.mkdir()
+            example = Path(directory)/"practice/examples/save_demo.py"
+            source = example.read_text(encoding="utf-8")
+            self.assertIn(source.rstrip(), guide.blocks)
+            script = exercises/"save_demo.py"
+            script.write_text(source,encoding="utf-8")
+            for expected in (60,70):
+                completed = subprocess.run([sys.executable,"-B",str(script)],cwd=exercises,capture_output=True,timeout=10)
+                self.assertEqual(completed.returncode,0,completed.stderr)
+                self.assertEqual(json.loads((exercises/"my_pet.json").read_text(encoding="utf-8"))["energy"],expected)
+            (exercises/"my_pet.json").write_text("损坏的 JSON",encoding="utf-8")
+            subprocess.run([sys.executable,"-B",str(script)],cwd=exercises,capture_output=True,timeout=10,check=True)
+            self.assertEqual(json.loads((exercises/"my_pet.json").read_text(encoding="utf-8"))["energy"],60)
+            (exercises/"my_pet.json").unlink()
+            subprocess.run([sys.executable,"-B",str(script)],cwd=exercises,capture_output=True,timeout=10,check=True)
+            self.assertEqual(json.loads((exercises/"my_pet.json").read_text(encoding="utf-8"))["energy"],60)
+            # Execute exactly the test method shown in the handbook, in the extracted project.
+            method = next(block for block in guide.blocks if "def test_feed_reduces_hunger_by_ten" in block)
+            self.assertTrue(method.startswith("    def "))
+            test_file = Path(directory)/"practice/tests/test_petworld.py"
+            text = test_file.read_text(encoding="utf-8")
+            test_file.write_text(text.replace("class RuleTests(unittest.TestCase):", "class RuleTests(unittest.TestCase):\n"+method+"\n"),encoding="utf-8")
+            command = [sys.executable,"-B","-m","unittest","discover","-s","practice/tests"]
+            failed = subprocess.run(command,cwd=directory,capture_output=True,timeout=30)
+            self.assertNotEqual(failed.returncode,0)
+            self.assertIn(b"40 != 50",failed.stderr)
+            rules = Path(directory)/"practice/petworld/rules.py"
+            rules.write_text(rules.read_text(encoding="utf-8").replace('result["hunger"] - 20','result["hunger"] - 10'),encoding="utf-8")
+            passed = subprocess.run(command,cwd=directory,capture_output=True,timeout=30)
+            self.assertEqual(passed.returncode,0,passed.stderr)
 
     def test_project_files_not_served(self):
         for path in ("/environment.yml", "/README.md", "/../environment.yml"):
