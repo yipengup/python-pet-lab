@@ -72,3 +72,23 @@ python -m practice.petworld serve
 游戏内也可点击“下载毕业项目”，获得可独立运行的源码 ZIP，内附环境配置、说明和测试。
 
 实战修改保存在本地，程序不会自动提交或推送代码。个人数据库位于 `practice/data/`，已配置 Git 忽略。网页通关只代表当前练习通过；本地实战需要亲自完成运行、测试、持久化与交付验收。
+
+
+## 初级通关后：进阶实战
+
+教学主页点击“进阶实战 · 六关远征”，或访问 **http://127.0.0.1:8000/advanced.html**。
+离线打开 `practice/ADVANCED.html` 也可完整阅读。六关依次练习时间与状态、商店事务、
+随机探索、性格组合、API 校验和作品交付；每关有需求、验收、分级提示及折叠参考答案。
+
+在项目根目录、已激活的 Conda 环境中，先生成自己的第一关：
+
+```sh
+python -m practice.advanced workshop --stage time
+python -m unittest exercises.advanced_time.test_time -v
+```
+
+初始测试出现 NotImplementedError 是预期起点。编辑 `exercises/advanced_time/rules.py` 的
+`advance_time`，通过后运行 `python -m exercises.advanced_time serve --port 8012` 体验自己的实现。
+各关使用独立副本，生成器不会覆盖已有练习；手动学习记录与初级进度独立。
+完整参考小镇使用 `python -m practice.advanced serve`，端口 **8011**，与初级存档分开。
+进阶手册、参考实现及生成器均包含在“下载毕业项目”的 ZIP 中，详见 [进阶说明](practice/advanced/README.md)。

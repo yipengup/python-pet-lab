@@ -157,12 +157,22 @@ class ServerTests(unittest.TestCase):
         self.assertIn("environment.yml", names)
         self.assertIn("README.md", names)
         self.assertIn("practice/START_HERE.html", names)
+        self.assertIn("practice/ADVANCED.html", names)
+        self.assertIn("practice/advanced/__main__.py", names)
+        self.assertIn("practice/advanced/test_time.py", names)
         self.assertIn("practice/examples/save_demo.py", names)
         self.assertFalse(any("/data/" in name or "__pycache__" in name or name.endswith(".sqlite3") for name in names))
         with tempfile.TemporaryDirectory() as directory:
             archive.extractall(directory)
             result = subprocess.run([sys.executable,"-B","-m","unittest","discover","-s","practice/tests"],cwd=directory,capture_output=True,text=True,timeout=30)
             self.assertEqual(result.returncode,0,result.stderr)
+            advanced = subprocess.run([sys.executable,"-B","-m","unittest","discover","-s","practice/advanced","-t","."],cwd=directory,capture_output=True,timeout=30)
+            self.assertEqual(advanced.returncode,0,advanced.stderr)
+            generated = subprocess.run([sys.executable,"-B","-m","practice.advanced","workshop","--stage","time"],cwd=directory,capture_output=True,timeout=10)
+            self.assertEqual(generated.returncode,0,generated.stderr)
+            pending = subprocess.run([sys.executable,"-B","-m","unittest","exercises.advanced_time.test_time"],cwd=directory,capture_output=True,timeout=10)
+            self.assertNotEqual(pending.returncode,0)
+            self.assertIn(b"NotImplementedError",pending.stderr)
             offline = (Path(directory)/"practice/START_HERE.html").read_text(encoding="utf-8")
             class GuideParser(HTMLParser):
                 def __init__(self):
@@ -184,7 +194,7 @@ class ServerTests(unittest.TestCase):
                 if href.startswith("#"): self.assertIn(href[1:], guide.ids)
             self.assertTrue({"start","files","first-change","database"} <= guide.ids)
             exercises = Path(directory)/"exercises"
-            exercises.mkdir()
+            exercises.mkdir(exist_ok=True)
             example = Path(directory)/"practice/examples/save_demo.py"
             source = example.read_text(encoding="utf-8")
             self.assertIn(source.rstrip(), guide.blocks)

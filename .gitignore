@@ -21,3 +21,6 @@ practice/data/
 
 # Local JSON learning experiments
 exercises/*.json
+
+# Advanced town runtime data
+practice/advanced/data/

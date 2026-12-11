@@ -1,0 +1,186 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>萌芽岛 · 进阶实战远征</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+DQogIDx0aXRsZT7okIzoir3lspvmo67mnpflsI/nsr7ngbU8L3RpdGxlPg0KICA8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxOCIgZmlsbD0iIzM2NWY0NyIvPg0KICA8cGF0aCBkPSJNMjEgMzFDMTAgMTQgMTUgNyAyMCAxMGM2IDQgNyAxNCA3IDE5bTEwIDBjMC0xMSA0LTE5IDktMTkgNyAwIDYgMTItNCAyMyIgZmlsbD0iI2Y1ZWZkMyIvPg0KICA8cGF0aCBkPSJNMTkgMTVxLTEgNiA1IDEzbTIwLTEzcTEgNi01IDEzIiBzdHJva2U9IiNkNmI3OTUiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+DQogIDxwYXRoIGQ9Ik0zMiAyNnEtNy0xMC0xLTEzIDcgNCAxIDEzIiBmaWxsPSIjYjVjZTg3Ii8+DQogIDxwYXRoIGQ9Ik0zMiAyNHExLTEwIDEwLTctMyA4LTEwIDciIGZpbGw9IiM4OWI0N2MiLz4NCiAgPHBhdGggZD0iTTEyIDQxYzAtMTMgOC0xOCAyMC0xOHMyMCA2IDIwIDE4YzAgMTItOSAxNy0yMCAxN3MtMjAtNS0yMC0xNyIgZmlsbD0iI2Y1ZWZkMyIvPg0KICA8ZWxsaXBzZSBjeD0iMTkiIGN5PSI0NCIgcng9IjUiIHJ5PSIzIiBmaWxsPSIjZTViNjlhIi8+DQogIDxlbGxpcHNlIGN4PSI0NSIgY3k9IjQ0IiByeD0iNSIgcnk9IjMiIGZpbGw9IiNlNWI2OWEiLz4NCiAgPGVsbGlwc2UgY3g9IjI0IiBjeT0iMzgiIHJ4PSIyLjUiIHJ5PSIzLjUiIGZpbGw9IiMzNjUzNDQiLz4NCiAgPGVsbGlwc2UgY3g9IjQwIiBjeT0iMzgiIHJ4PSIyLjUiIHJ5PSIzLjUiIGZpbGw9IiMzNjUzNDQiLz4NCiAgPHBhdGggZD0iTTI4IDQ2cTQgNCA4IDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzY1NzI1NCIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPg0KPC9zdmc+DQo=">
+<style>
+:root{color-scheme:light;font:16px/1.85 system-ui,-apple-system,sans-serif;color:#284535;background:#eff3e9}*{box-sizing:border-box}body{margin:0}a{color:#315f40;text-underline-offset:4px}button,input{font:inherit}button{cursor:pointer}header{max-width:1240px;margin:auto;padding:22px 28px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:750;font-size:20px}.brand img{width:42px;height:42px}.brand small{display:block;font-size:12px;letter-spacing:2px;color:#64735b}.top-links{display:flex;gap:20px;font-size:14px}.hero{max-width:1184px;min-height:260px;margin:0 auto 28px;padding:38px 40px;border-radius:24px;background:linear-gradient(115deg,#254d38,#476a44);color:#fff9e8;position:relative;overflow:hidden;display:grid;grid-template-columns:1.35fr 1fr;align-items:center;gap:20px}.hero h1{font-size:36px;line-height:1.4;margin:12px 0}.hero p{max-width:620px;color:#e2ebd6}.eyebrow{font-size:14px;letter-spacing:1px;color:#60734f}.hero .eyebrow{color:#cfdfb9}.landscape{width:100%;max-height:240px}.layout{max-width:1184px;margin:0 auto 48px;display:grid;grid-template-columns:260px minmax(0,1fr);gap:24px;align-items:start}aside{position:sticky;top:20px;background:#fffef8;border:1px solid #d8e1cf;border-radius:18px;padding:20px}aside h2{font-size:18px;margin:0 0 8px}#progress-text{font-size:14px;color:#60734f}progress{width:100%;height:9px;accent-color:#648b4c}nav{display:grid;gap:7px;margin-top:20px}nav a{display:flex;align-items:center;gap:12px;text-decoration:none;border:1px solid transparent;border-radius:10px;padding:11px 10px}nav a:hover{background:#eff4e5}nav a[aria-current=page]{background:#e6efd9;border-color:#c9d9b6}nav small{display:block;font-size:13px;color:#617354}.number{font-size:14px;color:#6d805d}.done{margin-left:auto;color:#466e3a;font-weight:bold}.utility{font-size:14px;background:transparent;border:1px solid #c8d4ba;border-radius:7px;padding:6px 9px;color:#315b3e;margin-top:18px}.mission,#start{background:#fffef8;border:1px solid #d8e1cf;border-radius:18px;padding:32px;scroll-margin-top:20px}.mission h2,#start h2{font-size:28px;line-height:1.4;margin:8px 0 15px}.mission h3,#start h3{font-size:19px;margin:28px 0 10px}p{margin:12px 0}li{margin:9px 0}.callout{border-left:4px solid #78974f;background:#edf2df;padding:16px 18px;border-radius:8px;margin:20px 0}.warning{background:#f6efda;border-color:#b39a55}pre{background:#edf2e5;border:1px solid #dce5d1;padding:16px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.8 Consolas,monospace}p code,li code,.callout code{font:14px/1.7 Consolas,monospace;overflow-wrap:anywhere;background:#edf2e5;padding:2px 5px;border-radius:3px}details{border-bottom:1px solid #dce5d2;padding:13px 0}summary{cursor:pointer;color:#315f40;font-weight:600}.answer{margin-top:14px;background:#f4f2e6;padding:14px;border-radius:9px;border:0}.complete{display:flex;align-items:flex-start;gap:10px;background:#e7efd9;padding:16px;border-radius:10px;margin-top:30px}.complete input{width:19px;height:19px;accent-color:#55783f;margin-top:5px}.muted{font-size:14px;color:#637357}.start-link{display:block;margin:12px 0;font-weight:600}.primary{display:inline-block;background:#355f42;color:#fff8e5;text-decoration:none;padding:10px 18px;border-radius:9px}.toast{min-height:24px;font-size:14px;color:#546c42}footer{text-align:center;font-size:14px;color:#64735a;padding:15px 20px 36px}[hidden]{display:none!important}@media(max-width:850px){header{padding:18px}.hero{margin:0 14px 18px;padding:26px;grid-template-columns:1fr .7fr}.hero h1{font-size:28px}.layout{grid-template-columns:1fr;margin:0 14px 30px;gap:18px}aside{position:static}nav{grid-template-columns:repeat(3,1fr)}nav a{padding:8px}.mission,#start{padding:24px}.top-links{gap:12px}}@media(max-width:520px){.hero{grid-template-columns:1fr}.landscape{max-height:150px}.hero h1{font-size:27px}nav{grid-template-columns:repeat(2,1fr)}header{align-items:flex-start}.top-links{flex-direction:column;gap:3px}.mission,#start{padding:20px}.mission h2,#start h2{font-size:25px}}@media(prefers-reduced-motion:no-preference){.sprout{animation:float 4s ease-in-out infinite}@keyframes float{50%{transform:translateY(-5px)}}}
+</style></head><body>
+<header><a class="brand" href="./"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+DQogIDx0aXRsZT7okIzoir3lspvmo67mnpflsI/nsr7ngbU8L3RpdGxlPg0KICA8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxOCIgZmlsbD0iIzM2NWY0NyIvPg0KICA8cGF0aCBkPSJNMjEgMzFDMTAgMTQgMTUgNyAyMCAxMGM2IDQgNyAxNCA3IDE5bTEwIDBjMC0xMSA0LTE5IDktMTkgNyAwIDYgMTItNCAyMyIgZmlsbD0iI2Y1ZWZkMyIvPg0KICA8cGF0aCBkPSJNMTkgMTVxLTEgNiA1IDEzbTIwLTEzcTEgNi01IDEzIiBzdHJva2U9IiNkNmI3OTUiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+DQogIDxwYXRoIGQ9Ik0zMiAyNnEtNy0xMC0xLTEzIDcgNCAxIDEzIiBmaWxsPSIjYjVjZTg3Ii8+DQogIDxwYXRoIGQ9Ik0zMiAyNHExLTEwIDEwLTctMyA4LTEwIDciIGZpbGw9IiM4OWI0N2MiLz4NCiAgPHBhdGggZD0iTTEyIDQxYzAtMTMgOC0xOCAyMC0xOHMyMCA2IDIwIDE4YzAgMTItOSAxNy0yMCAxN3MtMjAtNS0yMC0xNyIgZmlsbD0iI2Y1ZWZkMyIvPg0KICA8ZWxsaXBzZSBjeD0iMTkiIGN5PSI0NCIgcng9IjUiIHJ5PSIzIiBmaWxsPSIjZTViNjlhIi8+DQogIDxlbGxpcHNlIGN4PSI0NSIgY3k9IjQ0IiByeD0iNSIgcnk9IjMiIGZpbGw9IiNlNWI2OWEiLz4NCiAgPGVsbGlwc2UgY3g9IjI0IiBjeT0iMzgiIHJ4PSIyLjUiIHJ5PSIzLjUiIGZpbGw9IiMzNjUzNDQiLz4NCiAgPGVsbGlwc2UgY3g9IjQwIiBjeT0iMzgiIHJ4PSIyLjUiIHJ5PSIzLjUiIGZpbGw9IiMzNjUzNDQiLz4NCiAgPHBhdGggZD0iTTI4IDQ2cTQgNCA4IDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzY1NzI1NCIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPg0KPC9zdmc+DQo=" alt=""><span>萌芽岛<small>PYTHON EXPEDITION</small></span></a><div class="top-links"><a href="./">返回初级学习</a><a href="downloads/practice.zip">下载完整源码</a></div></header>
+<div class="hero"><div><span class="eyebrow">初级通关之后 · 六关进阶实战</span><h1>让你的代码，<br>长成一座会生活的小镇。</h1><p>从“看懂与修改”走向“设计与实现”。领取一个需求，在本机写代码，用测试验证，再给森林添一点自己的想法。</p></div>
+<svg class="landscape" viewBox="0 0 420 230" aria-label="森林里的伙伴与小镇" role="img"><circle cx="330" cy="50" r="28" fill="#eedb99"/><path d="M0 177Q100 60 220 164T420 160V230H0" fill="#71935b"/><path d="M0 205Q140 150 250 190T420 180V230H0" fill="#9bb875"/><g fill="#30573b"><path d="M35 155l30-80 30 80zM340 170l30-95 30 95z"/><rect x="61" y="145" width="8" height="50"/><rect x="366" y="155" width="8" height="40"/></g><path d="M269 146l44-32 44 32" fill="#d3ab69"/><rect x="279" y="146" width="66" height="52" rx="3" fill="#e9d8ab"/><rect x="304" y="166" width="17" height="32" rx="7" fill="#63764b"/><g class="sprout"><ellipse cx="186" cy="203" rx="53" ry="10" fill="#7a995e"/><path d="M148 152q-22-59-5-52 17 5 22 46m35 0q10-50 24-46 14 9-8 56" fill="#f6edcb"/><path d="M135 174q0-39 50-39t50 39q0 30-50 30t-50-30" fill="#fff3d2"/><circle cx="165" cy="169" r="4" fill="#35583d"/><circle cx="205" cy="169" r="4" fill="#35583d"/><path d="M178 183q7 7 14 0" fill="none" stroke="#668052" stroke-width="3" stroke-linecap="round"/><path d="M184 135q-20-26-24-13 3 15 24 13m0 0q6-29 22-21 0 17-22 21" fill="#8eaf68"/></g></svg></div>
+<main class="layout"><aside><h2>你的远征地图</h2><div id="progress-text" role="status">0 / 6 关已记录完成</div><progress id="progress" value="0" max="6" aria-label="进阶完成进度"></progress><a class="start-link" href="#start">首次实战，从这里开始</a><nav aria-label="六关任务"><a href="#time" data-stage="time"><span class="number">01</span><span>宠物会饿<small>时间与状态</small></span><span class="done" aria-hidden="true"></span></a><a href="#shop" data-stage="shop"><span class="number">02</span><span>背包与商店<small>建模与事务</small></span><span class="done" aria-hidden="true"></span></a><a href="#explore" data-stage="explore"><span class="number">03</span><span>探索森林<small>随机与可测试性</small></span><span class="done" aria-hidden="true"></span></a><a href="#personality" data-stage="personality"><span class="number">04</span><span>宠物有性格<small>类与组合</small></span><span class="done" aria-hidden="true"></span></a><a href="#api" data-stage="api"><span class="number">05</span><span>更完整的服务<small>校验与错误响应</small></span><span class="done" aria-hidden="true"></span></a><a href="#release" data-stage="release"><span class="number">06</span><span>交付你的作品<small>验证与维护</small></span><span class="done" aria-hidden="true"></span></a></nav><button class="utility" id="export">导出进阶记录</button> <button class="utility" id="import">导入进阶记录</button><input id="progress-file" type="file" accept=".json,application/json" hidden><p class="muted">记录仅存当前浏览器；与初级进度独立。勾选代表自查，不代表自动测试通过。</p><div class="toast" id="notice" role="status"></div></aside>
+<div id="missions"><section id="start"><span class="eyebrow">先建立一个可以动手的起点</span><h2>这次，你来实现规则。</h2><p>不需要重新学习全部语法，也不需要立刻搭复杂框架。每关已准备好项目骨架和测试，你只实现当前目标，再做一点个人改造。</p><div class="callout"><strong>先练习，后对照。</strong>默认入口会生成待实现的副本，完整答案不会自动填入。参考小镇在 8011，你自己的练习在 8012；初级小镇仍在 8010。</div>
+<h3>第一步：环境与目录</h3><p>首次下载先解压，在 Miniconda / Anaconda Prompt 中进入含 environment.yml 和 practice 的项目根目录。Windows 使用 <code>cd /d "你的解压目录"</code>，macOS / Linux 使用 <code>cd "你的解压目录"</code>。尚未创建环境时先执行 <code>conda env create -f environment.yml</code>，已经创建过则直接激活：</p><pre><code>conda activate python-pet-lab
+python --version
+python -m practice.advanced --help</code></pre><p>应看到 Python 版本和 init、show、serve、workshop 等子命令。出现 No module named practice 时，请先检查当前目录。</p>
+<h3>第二步：生成第一关并看到测试失败</h3><pre><code>python -m practice.advanced workshop --stage time
+python -m unittest exercises.advanced_time.test_time -v</code></pre><p>编辑 <code>exercises/advanced_time/rules.py</code> 的 <code>advance_time</code> 函数。第一次出现 NotImplementedError 是预期结果，不是安装失败。不覆盖已有练习；再次进入时直接编辑并运行测试。</p>
+<h3>第三步：让测试通过，再玩自己的版本</h3><p>先读第一关需求，自己尝试；卡住时按顺序展开提示。通过测试后启动：</p><pre><code>python -m exercises.advanced_time serve --port 8012</code></pre><p>打开 <a href="http://127.0.0.1:8012">http://127.0.0.1:8012</a>，终端保持打开。Ctrl+C 停止。时间测试已经覆盖半小时离线，无需真的等待。</p>
+<p><a class="primary" href="#time">领取第一关：宠物会饿</a></p>
+<details><summary>需要对照成品时，再打开参考小镇</summary><pre><code>python -m practice.advanced init --name 小芽
+python -m practice.advanced serve</code></pre><p>打开 <a href="http://127.0.0.1:8011">http://127.0.0.1:8011</a>。这是六关完整参考实现，不会自动完成你的练习。参考存档在 practice/advanced/data/town.sqlite3，练习存档在各副本 data/town.sqlite3。初级存档不迁移。</p></details>
+<h3>每关的学习节奏</h3><p>读需求 → 预测行为 → 写代码 → 运行测试 → 玩一玩 → 自由改造 → 解释实现。各关生成独立副本，提供其他关的参考基础，不会自动合并上一关代码。最后在交付关整合你的版本。</p><div class="callout warning">网页只展示任务和手动学习记录，不执行你的本地代码。测试命令才是功能验证；勾选进度前，先在终端确认全部验收通过。</div></section>
+    <section class="mission" id="time" aria-labelledby="title-time">
+      <div class="section-heading"><span class="eyebrow">第 1 关 · 时间与状态 · 建议 45～75 分钟</span><h2 id="title-time">宠物会饿</h2><p>你离开森林半小时，小芽应该有一点饿。让关闭网页后的时间也能留在世界里。</p></div>
+      <div class="callout">本关只修改 <code>exercises/advanced_time/rules.py</code> 中的 <code>advance_time(pet, now)</code>。先完成首次启动准备；所有命令从项目根目录运行。</div>
+      <h3>1. 领取任务</h3><p>首次生成本关副本，再运行测试。目录已存在时不会覆盖，继续编辑原来的练习即可。</p>
+      <pre><code>python -m practice.advanced workshop --stage time
+python -m unittest exercises.advanced_time.test_time -v</code></pre><p>前五关的初始测试会报 NotImplementedError，这是待实现代码的正常起点。生成的副本已带齐其他功能，当前关目标函数留给你实现。各关独立，不自动搬运上一关改动。</p>
+      <h3>2. 游戏需求</h3><ul><li>默认温柔性格：每满 1800 秒，饥饿 +5、体力 −2；不足一个周期不变化。悠闲性格每周期饥饿 +3。</li><li>返回深拷贝，不修改传入的字典；饥饿与体力保持在 0～100。last_tick 是上次已结算周期的末尾，单位为整数秒。</li><li>保留不足 1800 秒的余量。相同时间刷新不重复结算；系统时间倒退时不扣减、不回退 last_tick。</li><li>最多产生 48 个周期（24 小时）的数值变化，但时间锚点要消耗所有完整周期，避免再次刷新继续扣算。now 只接受非负 int，拒绝 bool。</li></ul>
+      <h3>3. 验收标准</h3><ul><li>初始 last_tick=1000、饥饿 60、体力 50；now=2800 得到 65、48、2800。</li><li>now=2799 不变；now=3000 结算一次，last_tick 仍为 2800；再到 4600 才结算第二次。</li><li>同一时间调用两次、长时间离线、嵌套背包修改和时钟回退的测试全部通过。</li></ul><p>实现后重新运行当前关测试，通过后再运行副本全部测试：</p><pre><code>python -m unittest exercises.advanced_time.test_time -v
+python -m unittest discover -s exercises/advanced_time -t . -v</code></pre>
+      <p>通过后启动自己的小镇，浏览器打开 <a href="http://127.0.0.1:8012">http://127.0.0.1:8012</a>。同一端口一次只运行一个副本；切换前在原终端按 Ctrl+C。</p><pre><code>python -m exercises.advanced_time serve --port 8012</code></pre>
+      <h3>4. 卡住时逐级看提示</h3><details><summary>提示 1 · 展开一点线索</summary><p>用 max(0, now - pet[&quot;last_tick&quot;]) 求经过秒数，再用 // 1800 取完整周期。别用当前时间直接覆盖锚点。</p></details><details><summary>提示 2 · 展开一点线索</summary><p>full_ticks 决定锚点移动量，min(full_ticks, 48) 决定数值变化量。这两个数不能混用。</p></details><details><summary>提示 3 · 展开一点线索</summary><p>deepcopy 复制嵌套背包。PERSONALITIES[pet[&quot;personality&quot;]].hunger_per_tick 提供性格差异。先处理输入，再处理 full_ticks == 0。</p></details><details class="answer"><summary>参考实现 · 尝试之后再看</summary><p>下面是目标函数体，写回时保留原函数的缩进与签名；完整上下文位于 practice/advanced/rules.py。</p><pre><code>if type(now) is not int or now &lt; 0:
+    raise RuleError(&quot;时间必须是非负整数秒&quot;)
+result = deepcopy(pet)
+elapsed = max(0, now - result[&quot;last_tick&quot;])
+full_ticks = elapsed // TICK_SECONDS
+if full_ticks == 0:
+    return result
+ticks = min(full_ticks, MAX_OFFLINE_TICKS)
+hunger_step = PERSONALITIES[result[&quot;personality&quot;]].hunger_per_tick
+result[&quot;hunger&quot;] = min(100, result[&quot;hunger&quot;] + ticks * hunger_step)
+result[&quot;energy&quot;] = max(0, result[&quot;energy&quot;] - ticks * 2)
+# Consume ALL elapsed whole intervals, including those beyond the cap.
+# Keep the remainder: refreshing every few minutes must not reset the clock.
+result[&quot;last_tick&quot;] += full_ticks * TICK_SECONDS
+return result</code></pre><p>先关闭答案，换一组输入重写，再解释为什么边界测试能通过。</p></details>
+      <h3>5. 自由改造与复盘</h3><p>不使用 sleep：给同一个宠物连续传入 1000、1500、2799、2800、3000、4600，解释每次为什么变或不变。</p><p>写三句话：我改了什么？哪个边界最容易错？还有什么需要改进？</p>
+      <label class="complete"><input type="checkbox" data-complete="time">我已在本机通过本关验收，并能解释自己的实现</label><p class="muted">这是手动学习记录，网页不会运行或读取你的本地测试。</p>
+    </section>
+    <section class="mission" id="shop" aria-labelledby="title-shop">
+      <div class="section-heading"><span class="eyebrow">第 2 关 · 建模与事务 · 建议 60～90 分钟</span><h2 id="title-shop">背包与商店</h2><p>森林开了一家小商店。金币要扣得准确，道具要真的进入背包，买不起时也不能丢东西。</p></div>
+      <div class="callout">本关只修改 <code>exercises/advanced_shop/rules.py</code> 中的 <code>buy_item(pet, item) 与 use_item(pet, item)</code>。先完成首次启动准备；所有命令从项目根目录运行。</div>
+      <h3>1. 领取任务</h3><p>首次生成本关副本，再运行测试。目录已存在时不会覆盖，继续编辑原来的练习即可。</p>
+      <pre><code>python -m practice.advanced workshop --stage shop
+python -m unittest exercises.advanced_shop.test_shop -v</code></pre><p>前五关的初始测试会报 NotImplementedError，这是待实现代码的正常起点。生成的副本已带齐其他功能，当前关目标函数留给你实现。各关独立，不自动搬运上一关改动。</p>
+      <h3>2. 游戏需求</h3><ul><li>ITEMS 记录莓果售价 2、月光菇售价 4；一次购买一件，扣金币并加库存。每种道具最多 20 件。</li><li>使用莓果减少 20 饥饿；使用月光菇增加 15 体力；消耗一件库存，数值不越界。</li><li>未知商品、金币不足、道具不足、背包已满时抛 RuleError；原字典及嵌套背包保持不变。</li><li>阅读 store.act：时间结算、扣款、入库和日记写入位于同一事务；失败回滚，SQL 使用参数绑定。</li></ul>
+      <h3>3. 验收标准</h3><ul><li>10 金币、2 莓果，买一颗后变成 8 金币、3 莓果；吃一颗后饥饿 60→40。</li><li>体力 95 使用月光菇后为 100；不能买第 21 件商品。</li><li>余额耗尽后购买失败，数据库状态与日记条数不变。</li></ul><p>实现后重新运行当前关测试，通过后再运行副本全部测试：</p><pre><code>python -m unittest exercises.advanced_shop.test_shop -v
+python -m unittest discover -s exercises/advanced_shop -t . -v</code></pre>
+      <p>通过后启动自己的小镇，浏览器打开 <a href="http://127.0.0.1:8012">http://127.0.0.1:8012</a>。同一端口一次只运行一个副本；切换前在原终端按 Ctrl+C。</p><pre><code>python -m exercises.advanced_shop serve --port 8012</code></pre>
+      <h3>4. 卡住时逐级看提示</h3><details><summary>提示 1 · 展开一点线索</summary><p>把商品规则集中放在 ITEMS，用 item 查价格；先验证再计算。</p></details><details><summary>提示 2 · 展开一点线索</summary><p>dict(pet) 只做浅拷贝。库存是嵌套字典，要 deepcopy 后再修改。</p></details><details><summary>提示 3 · 展开一点线索</summary><p>with connection 管理提交和回滚，BEGIN IMMEDIATE 保证读余额之前已经保留写锁。阅读 test_transaction_rolls_back_everything。</p></details><details class="answer"><summary>参考实现 · 尝试之后再看</summary><p>下面是目标函数体，写回时保留原函数的缩进与签名；完整上下文位于 practice/advanced/rules.py。</p><pre><code>if item not in ITEMS:
+    raise RuleError(&quot;未知商品&quot;)
+result = deepcopy(pet)
+price = ITEMS[item][&quot;price&quot;]
+if result[&quot;coins&quot;] &lt; price:
+    raise RuleError(&quot;金币不足，去玩耍或探索吧&quot;)
+if result[&quot;inventory&quot;][item] &gt;= 20:
+    raise RuleError(&quot;该道具已达到背包上限 20&quot;)
+result[&quot;coins&quot;] -= price
+result[&quot;inventory&quot;][item] += 1
+result[&quot;mood&quot;] = &quot;买到了&quot; + ITEMS[item][&quot;label&quot;]
+return result
+
+if item not in ITEMS:
+    raise RuleError(&quot;未知道具&quot;)
+result = deepcopy(pet)
+if result[&quot;inventory&quot;][item] &lt; 1:
+    raise RuleError(&quot;背包里没有这件道具&quot;)
+result[&quot;inventory&quot;][item] -= 1
+if item == &quot;berry&quot;:
+    result[&quot;hunger&quot;] = max(0, result[&quot;hunger&quot;] - 20)
+else:
+    result[&quot;energy&quot;] = min(100, result[&quot;energy&quot;] + 15)
+result[&quot;mood&quot;] = &quot;享用了&quot; + ITEMS[item][&quot;label&quot;]
+return result</code></pre><p>先关闭答案，换一组输入重写，再解释为什么边界测试能通过。</p></details>
+      <h3>5. 自由改造与复盘</h3><p>增加一种食物前，先写它的价格、效果、库存上限和失败条件，再补测试。</p><p>写三句话：我改了什么？哪个边界最容易错？还有什么需要改进？</p>
+      <label class="complete"><input type="checkbox" data-complete="shop">我已在本机通过本关验收，并能解释自己的实现</label><p class="muted">这是手动学习记录，网页不会运行或读取你的本地测试。</p>
+    </section>
+    <section class="mission" id="explore" aria-labelledby="title-explore">
+      <div class="section-heading"><span class="eyebrow">第 3 关 · 随机与可测试性 · 建议 45～75 分钟</span><h2 id="title-explore">探索森林</h2><p>沿着溪流走出去：可能捡到金币，可能发现月光菇，也可能只收获一阵风。随机不代表无法测试。</p></div>
+      <div class="callout">本关只修改 <code>exercises/advanced_explore/rules.py</code> 中的 <code>explore(pet, roll)</code>。先完成首次启动准备；所有命令从项目根目录运行。</div>
+      <h3>1. 领取任务</h3><p>首次生成本关副本，再运行测试。目录已存在时不会覆盖，继续编辑原来的练习即可。</p>
+      <pre><code>python -m practice.advanced workshop --stage explore
+python -m unittest exercises.advanced_explore.test_explore -v</code></pre><p>前五关的初始测试会报 NotImplementedError，这是待实现代码的正常起点。生成的副本已带齐其他功能，当前关目标函数留给你实现。各关独立，不自动搬运上一关改动。</p>
+      <h3>2. 游戏需求</h3><ul><li>roll 由调用者传入，范围 [0, 1)，拒绝 bool、NaN 和范围外的值；不要在纯函数中生成随机数。</li><li>消耗当前性格对应的探索体力，再增加 5 饥饿。体力不足时拒绝行动。</li><li>roll &lt; 0.5 获得 3 金币；0.5 ≤ roll &lt; 0.8 获得 1 朵月光菇；其余没有物品奖励。</li><li>金币最多 999、月光菇最多 20；更新可读心情，原状态不被修改。</li></ul>
+      <h3>3. 验收标准</h3><ul><li>传入 0.0 和 0.4999 得到金币；0.5 和 0.7999 得到月光菇。</li><li>0.8 和 0.9999 不获得物品；所有分支都只扣一次体力。</li><li>体力刚好足够可以出发，少 1 点不行；测试无需反复运行碰运气。</li></ul><p>实现后重新运行当前关测试，通过后再运行副本全部测试：</p><pre><code>python -m unittest exercises.advanced_explore.test_explore -v
+python -m unittest discover -s exercises/advanced_explore -t . -v</code></pre>
+      <p>通过后启动自己的小镇，浏览器打开 <a href="http://127.0.0.1:8012">http://127.0.0.1:8012</a>。同一端口一次只运行一个副本；切换前在原终端按 Ctrl+C。</p><pre><code>python -m exercises.advanced_explore serve --port 8012</code></pre>
+      <h3>4. 卡住时逐级看提示</h3><details><summary>提示 1 · 展开一点线索</summary><p>先验证随机值，再检查体力。用 if / elif / else 划分互不重叠的区间。</p></details><details><summary>提示 2 · 展开一点线索</summary><p>exploration_cost(pet[&quot;personality&quot;]) 已提供性格消耗。边界测试需要精确覆盖 0.5 和 0.8。</p></details><details><summary>提示 3 · 展开一点线索</summary><p>生产环境的 random.random 由 store.act 调用；测试直接向 explore 注入固定 roll，或给 act 传入 rng=lambda: 0.1。</p></details><details class="answer"><summary>参考实现 · 尝试之后再看</summary><p>下面是目标函数体，写回时保留原函数的缩进与签名；完整上下文位于 practice/advanced/rules.py。</p><pre><code>if type(roll) not in (float, int) or not 0 &lt;= roll &lt; 1:
+    raise RuleError(&quot;随机值必须在 [0, 1) 之间&quot;)
+result = deepcopy(pet)
+cost = exploration_cost(result[&quot;personality&quot;])
+if result[&quot;energy&quot;] &lt; cost:
+    raise RuleError(&quot;探索体力不足，先休息&quot;)
+result[&quot;energy&quot;] -= cost
+result[&quot;hunger&quot;] = min(100, result[&quot;hunger&quot;] + 5)
+if roll &lt; 0.5:
+    result[&quot;coins&quot;] = min(999, result[&quot;coins&quot;] + 3)
+    result[&quot;mood&quot;] = &quot;在溪边找到了 3 枚金币&quot;
+elif roll &lt; 0.8:
+    result[&quot;inventory&quot;][&quot;mushroom&quot;] = min(20, result[&quot;inventory&quot;][&quot;mushroom&quot;] + 1)
+    result[&quot;mood&quot;] = &quot;发现了一朵月光菇&quot;
+else:
+    result[&quot;mood&quot;] = &quot;听了一会儿风声，今天也很美好&quot;
+return result</code></pre><p>先关闭答案，换一组输入重写，再解释为什么边界测试能通过。</p></details>
+      <h3>5. 自由改造与复盘</h3><p>加入一次“发现宝箱”事件，说明原来三个区间如何重新分配，并验证概率区间没有空隙。</p><p>写三句话：我改了什么？哪个边界最容易错？还有什么需要改进？</p>
+      <label class="complete"><input type="checkbox" data-complete="explore">我已在本机通过本关验收，并能解释自己的实现</label><p class="muted">这是手动学习记录，网页不会运行或读取你的本地测试。</p>
+    </section>
+    <section class="mission" id="personality" aria-labelledby="title-personality">
+      <div class="section-heading"><span class="eyebrow">第 4 关 · 类与组合 · 建议 30～60 分钟</span><h2 id="title-personality">宠物有性格</h2><p>好奇的小芽走得更远，悠闲的伙伴饿得更慢。用小而明确的类型表达差异，让行动流程保持清晰。</p></div>
+      <div class="callout">本关只修改 <code>exercises/advanced_personality/rules.py</code> 中的 <code>exploration_cost(personality)</code>。先完成首次启动准备；所有命令从项目根目录运行。</div>
+      <h3>1. 领取任务</h3><p>首次生成本关副本，再运行测试。目录已存在时不会覆盖，继续编辑原来的练习即可。</p>
+      <pre><code>python -m practice.advanced workshop --stage personality
+python -m unittest exercises.advanced_personality.test_personality -v</code></pre><p>前五关的初始测试会报 NotImplementedError，这是待实现代码的正常起点。生成的副本已带齐其他功能，当前关目标函数留给你实现。各关独立，不自动搬运上一关改动。</p>
+      <h3>2. 游戏需求</h3><ul><li>阅读 frozen=True 的 Personality dataclass：它描述性格规则，不保存每只宠物的实时状态。</li><li>按 PERSONALITIES 返回探索消耗：gentle=10、curious=8、sleepy=12；未知性格抛 RuleError。</li><li>通过组合把 personality 字符串关联到规则对象；避免为每个性格复制整个探索函数。</li><li>验证悠闲性格每半小时只增加 3 饥饿；创建时才能指定性格，重复 init 不覆盖已有状态。</li></ul>
+      <h3>3. 验收标准</h3><ul><li>三种性格探索后的体力分别为 40、42、38。</li><li>悠闲伙伴经过 1800 秒，饥饿 60→63；温柔为 65。</li><li>你能解释为什么 Personality 是规则数据，而 pet 字典是运行状态。</li></ul><p>实现后重新运行当前关测试，通过后再运行副本全部测试：</p><pre><code>python -m unittest exercises.advanced_personality.test_personality -v
+python -m unittest discover -s exercises/advanced_personality -t . -v</code></pre>
+      <p>通过后启动自己的小镇，浏览器打开 <a href="http://127.0.0.1:8012">http://127.0.0.1:8012</a>。同一端口一次只运行一个副本；切换前在原终端按 Ctrl+C。</p><pre><code>python -m exercises.advanced_personality serve --port 8012</code></pre>
+      <h3>4. 卡住时逐级看提示</h3><details><summary>提示 1 · 展开一点线索</summary><p>在字典里查找规则对象，返回它的 explore_energy 属性。</p></details><details><summary>提示 2 · 展开一点线索</summary><p>frozen=True 防止意外修改共享配置；类型注解用于表达意图，不等于自动运行时校验。</p></details><details><summary>提示 3 · 展开一点线索</summary><p>先判断 personality 是否存在。需要体验新性格时用另一个 --db 路径初始化，原数据库不会被覆盖。</p></details><details class="answer"><summary>参考实现 · 尝试之后再看</summary><p>下面是目标函数体，写回时保留原函数的缩进与签名；完整上下文位于 practice/advanced/rules.py。</p><pre><code>if personality not in PERSONALITIES:
+    raise RuleError(&quot;未知性格&quot;)
+return PERSONALITIES[personality].explore_energy</code></pre><p>先关闭答案，换一组输入重写，再解释为什么边界测试能通过。</p></details>
+      <h3>5. 自由改造与复盘</h3><p>新增“勇敢”性格：先决定数值和测试，再把配置接入页面的性格展示。</p><p>写三句话：我改了什么？哪个边界最容易错？还有什么需要改进？</p>
+      <label class="complete"><input type="checkbox" data-complete="personality">我已在本机通过本关验收，并能解释自己的实现</label><p class="muted">这是手动学习记录，网页不会运行或读取你的本地测试。</p>
+    </section>
+    <section class="mission" id="api" aria-labelledby="title-api">
+      <div class="section-heading"><span class="eyebrow">第 5 关 · 校验与错误响应 · 建议 60～90 分钟</span><h2 id="title-api">更完整的服务</h2><p>网页按钮到数据库之间有一条清晰的路线。让错误请求被温和拒绝，让正确的行动只发生一次。</p></div>
+      <div class="callout">本关只修改 <code>exercises/advanced_api/server.py</code> 中的 <code>parse_action(payload)</code>。先完成首次启动准备；所有命令从项目根目录运行。</div>
+      <h3>1. 领取任务</h3><p>首次生成本关副本，再运行测试。目录已存在时不会覆盖，继续编辑原来的练习即可。</p>
+      <pre><code>python -m practice.advanced workshop --stage api
+python -m unittest exercises.advanced_api.test_api -v</code></pre><p>前五关的初始测试会报 NotImplementedError，这是待实现代码的正常起点。生成的副本已带齐其他功能，当前关目标函数留给你实现。各关独立，不自动搬运上一关改动。</p>
+      <h3>2. 游戏需求</h3><ul><li>payload 必须是字典，action 必须是字符串且属于 buy / use / rest / play / explore。</li><li>buy 与 use 必须携带合法的字符串 item（berry / mushroom）；其他行动只接受 action。拒绝多余字段。</li><li>返回 {&quot;action&quot;: action, &quot;item&quot;: item或None}；错误抛 RuleError，由 HTTP 层统一返回 400 和 error.code / error.message。</li><li>阅读 create_server 的请求大小限制、415、404 与 500 路径。浏览器不传金币或体力，服务端计算真实状态。</li></ul>
+      <h3>3. 验收标准</h3><ul><li>正确购买返回 200；数组请求体、缺少 item、item 为数组、伪造 coins 等均返回 400。</li><li>无效请求不产生行动日记，不扣金币。刷新 GET /api/pet 会结算时间但不生成行动记录。</li><li>能沿着浏览器点击→parse_action→store.act→rules→SQLite 解释一次购买。</li></ul><p>实现后重新运行当前关测试，通过后再运行副本全部测试：</p><pre><code>python -m unittest exercises.advanced_api.test_api -v
+python -m unittest discover -s exercises/advanced_api -t . -v</code></pre>
+      <p>通过后启动自己的小镇，浏览器打开 <a href="http://127.0.0.1:8012">http://127.0.0.1:8012</a>。同一端口一次只运行一个副本；切换前在原终端按 Ctrl+C。</p><pre><code>python -m exercises.advanced_api serve --port 8012</code></pre>
+      <h3>4. 卡住时逐级看提示</h3><details><summary>提示 1 · 展开一点线索</summary><p>先检查类型，再进行字典查找。直接把列表拿去查 ITEMS 会产生 TypeError，变成错误的 500。</p></details><details><summary>提示 2 · 展开一点线索</summary><p>用集合计算额外字段：set(payload) - allowed。只对 buy/use 检查 item。</p></details><details><summary>提示 3 · 展开一点线索</summary><p>把校验留在 parse_action，HTTP 协议处理留在 Handler，状态规则留在 rules。别在校验函数里写数据库。</p></details><details class="answer"><summary>参考实现 · 尝试之后再看</summary><p>下面是目标函数体，写回时保留原函数的缩进与签名；完整上下文位于 practice/advanced/server.py。</p><pre><code>if not isinstance(payload, dict) or type(payload.get(&quot;action&quot;)) is not str:
+    raise RuleError(&quot;请求需要文字类型的 action&quot;)
+action = payload[&quot;action&quot;]
+if action not in (&quot;buy&quot;, &quot;use&quot;, &quot;rest&quot;, &quot;play&quot;, &quot;explore&quot;):
+    raise RuleError(&quot;未知行动&quot;)
+allowed = {&quot;action&quot;, &quot;item&quot;} if action in (&quot;buy&quot;, &quot;use&quot;) else {&quot;action&quot;}
+if set(payload) - allowed:
+    raise RuleError(&quot;请求包含多余字段&quot;)
+if action in (&quot;buy&quot;, &quot;use&quot;):
+    if type(payload.get(&quot;item&quot;)) is not str or payload[&quot;item&quot;] not in ITEMS:
+        raise RuleError(&quot;请选择 berry 或 mushroom&quot;)
+return {&quot;action&quot;: action, &quot;item&quot;: payload.get(&quot;item&quot;)}</code></pre><p>先关闭答案，换一组输入重写，再解释为什么边界测试能通过。</p></details>
+      <h3>5. 自由改造与复盘</h3><p>写一个错误请求实验，记录状态码和响应 JSON，再检查数据库和日记均未发生行动变化。</p><p>写三句话：我改了什么？哪个边界最容易错？还有什么需要改进？</p>
+      <label class="complete"><input type="checkbox" data-complete="api">我已在本机通过本关验收，并能解释自己的实现</label><p class="muted">这是手动学习记录，网页不会运行或读取你的本地测试。</p>
+    </section>
+    <section class="mission" id="release" aria-labelledby="title-release">
+      <div class="section-heading"><span class="eyebrow">第 6 关 · 验证与维护 · 建议 45～90 分钟</span><h2 id="title-release">交付你的作品</h2><p>最后一关交给下一位探险者：让陌生人拿到项目后，能够启动、验证和安全保存自己的小镇。</p></div>
+      <div class="callout">本关只修改 <code>exercises/advanced_release/README.md 与全部源码</code> 中的 <code>交付流程</code>。先完成首次启动准备；所有命令从项目根目录运行。</div>
+      <h3>1. 领取任务</h3><p>首次生成本关副本，再运行测试。目录已存在时不会覆盖，继续编辑原来的练习即可。</p>
+      <pre><code>python -m practice.advanced workshop --stage release
+python -m unittest exercises.advanced_release.test_release -v</code></pre><p>本关起始实现已经完整，测试应通过。你的任务是加入个人设计并完成交付。生成的副本已带齐其他功能，当前关目标函数留给你实现。各关独立，不自动搬运上一关改动。</p>
+      <h3>2. 游戏需求</h3><ul><li>此关没有预置代码空缺。先运行全部测试，再做至少一项有自己设计的规则修改，并为它增加测试。</li><li>完成 README：环境、启动命令、端口、数据路径、测试方式、已知限制。停服务后重启，状态仍在。</li><li>并发刷新只结算一次；10 次并发购买只有 5 次成功，余额不为负。检查 test_release 中的线程测试。</li><li>提交前检查 git status / git diff，排除数据库、凭据与个人进度。让朋友按你的说明在本机运行。</li></ul>
+      <h3>3. 验收标准</h3><ul><li>所有进阶测试通过；能展示你亲自修改的规则与对应测试。</li><li>独立数据库和浏览器进度没有混入源码包；朋友无需询问你就能启动。</li><li>能解释教学 HTTP 服务与面向公网的生产服务之间仍需补充的能力。</li></ul><p>实现后重新运行当前关测试，通过后再运行副本全部测试：</p><pre><code>python -m unittest exercises.advanced_release.test_release -v
+python -m unittest discover -s exercises/advanced_release -t . -v</code></pre>
+      <p>通过后启动自己的小镇，浏览器打开 <a href="http://127.0.0.1:8012">http://127.0.0.1:8012</a>。同一端口一次只运行一个副本；切换前在原终端按 Ctrl+C。</p><pre><code>python -m exercises.advanced_release serve --port 8012</code></pre>
+      <h3>4. 卡住时逐级看提示</h3><details><summary>提示 1 · 展开一点线索</summary><p>按文件职责分层阅读：rules 是纯规则、store 是事务、server 是 HTTP、__main__ 是命令入口。</p></details><details><summary>提示 2 · 展开一点线索</summary><p>先在本机完成交付，不要为了毕业立刻上公网。当前服务固定监听 127.0.0.1，缺少账户认证。</p></details><details><summary>提示 3 · 展开一点线索</summary><p>在自己的仓库中按实际修改明确 git add 的文件。运行时数据不提交；发布前记录测试命令及结果。</p></details><details class="answer"><summary>参考实现 · 尝试之后再看</summary><p>本关没有唯一答案。参考 practice/advanced/README.md，记录你自己的修改和验证结果。</p><p>先关闭答案，换一组输入重写，再解释为什么边界测试能通过。</p></details>
+      <h3>5. 自由改造与复盘</h3><p>为你的版本录一段短演示：关闭网页、重新打开、买道具、探索、展示一次错误请求的处理。</p><p>写三句话：我改了什么？哪个边界最容易错？还有什么需要改进？</p>
+      <label class="complete"><input type="checkbox" data-complete="release">我已在本机通过本关验收，并能解释自己的实现</label><p class="muted">这是手动学习记录，网页不会运行或读取你的本地测试。</p>
+    </section></div></main>
+<footer>每一次实现，都会让森林更生动一点。六关任务均可独立进入；源码与学习进度不会自动上传。</footer>
+<script>
+const ids=['time','shop','explore','personality','api','release'];
+const key='python-pet-lab.advanced.v1';
+let completed=[];
+try{const data=JSON.parse(localStorage.getItem(key)||'[]');if(Array.isArray(data))completed=ids.filter(id=>data.includes(id));}catch{}
+function notice(text){document.getElementById('notice').textContent=text;}
+function renderProgress(){document.getElementById('progress').value=completed.length;document.getElementById('progress-text').textContent=completed.length+' / 6 关已记录完成';for(const id of ids){document.querySelector('[data-complete="'+id+'"]').checked=completed.includes(id);document.querySelector('[data-stage="'+id+'"] .done').textContent=completed.includes(id)?'✓':'';}}
+function select(){const id=location.hash.slice(1);const selected=ids.includes(id)?id:'start';for(const section of document.querySelectorAll('#missions > section'))section.hidden=section.id!==selected;for(const link of document.querySelectorAll('[data-stage]')){if(link.dataset.stage===selected)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');}}
+for(const checkbox of document.querySelectorAll('[data-complete]'))checkbox.addEventListener('change',()=>{const id=checkbox.dataset.complete;completed=checkbox.checked?[...new Set([...completed,id])]:completed.filter(item=>item!==id);try{localStorage.setItem(key,JSON.stringify(completed));notice('学习记录已保存到当前浏览器。');}catch{notice('浏览器无法保存，请导出记录备份。');}renderProgress();});
+document.getElementById('export').onclick=()=>{const blob=new Blob([JSON.stringify({version:1,completed},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='pet-lab-advanced-progress.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);notice('已导出进阶记录；代码请另外保存。');};
+document.getElementById('import').onclick=()=>document.getElementById('progress-file').click();
+document.getElementById('progress-file').onchange=async event=>{const file=event.target.files[0];if(!file)return;try{if(file.size>16384)throw new Error('记录文件过大。');const data=JSON.parse(await file.text());if(!data||data.version!==1||!Array.isArray(data.completed)||data.completed.length>ids.length||!data.completed.every(id=>ids.includes(id)))throw new Error('进阶记录格式不正确。');completed=[...new Set([...completed,...data.completed])];try{localStorage.setItem(key,JSON.stringify(completed));notice('已合并进阶记录，现有进度已保留。');}catch{notice('已载入记录，但浏览器无法保存，请保留备份文件。');}renderProgress();}catch(error){notice(error.message||'无法导入记录。');}finally{event.target.value='';}};
+window.addEventListener('hashchange',select);renderProgress();select();
+</script></body></html>

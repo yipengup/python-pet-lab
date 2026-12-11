@@ -120,3 +120,10 @@ docker run --rm -p 127.0.0.1:8010:8010 -v pet-town-data:/data python-pet-town
 - 能解释从网页按钮、HTTP API、业务规则到数据库的完整流程。
 
 程序不会自动提交代码到远程。个人数据库已配置 Git 忽略；提交前用 `git status` 和 `git diff` 检查范围，只提交自己的源码与文档。
+
+
+## 初级通关后的六关远征
+
+双击同目录的 `ADVANCED.html`，从独立练习副本开始。每关有需求、测试、分级提示和参考实现。
+第一关命令为 `python -m practice.advanced workshop --stage time`；完整说明见 `advanced/README.md`。
+初级小镇 8010、进阶参考小镇 8011、练习副本 8012 使用不同存档。
